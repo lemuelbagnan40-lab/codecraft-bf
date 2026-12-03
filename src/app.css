@@ -42,9 +42,10 @@
 }
 
 *, *::before, *::after { box-sizing: border-box; }
-html { min-width: 320px; scroll-behavior: smooth; }
-body { min-width: 320px; min-height: 100vh; margin: 0; background: var(--bg); color: var(--ink); }
-img, svg, video, canvas { max-width: 100%; height: auto; }
+html { min-width: 320px; scroll-behavior: smooth; overflow-x: clip; }
+body { min-width: 320px; min-height: 100vh; margin: 0; background: var(--bg); color: var(--ink); overflow-x: clip; }
+img, svg, video, canvas, iframe { max-width: 100%; height: auto; }
+pre { max-width: 100%; }
 a { color: inherit; }
 button, input, textarea, select { font: inherit; }
 button, a { -webkit-tap-highlight-color: transparent; }

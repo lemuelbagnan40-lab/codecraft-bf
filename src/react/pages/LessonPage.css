@@ -117,6 +117,9 @@
   .lesson-pagination .next-link { text-align: left; }
   .lesson-content h1 { font-size: 32px; }
   .lesson-intro { font-size: 17px; }
+  .lesson-section h2, .example-section h2, .exercises-section h2 { font-size: 26px; }
+  .learning-goals, .callout, .summary, .related { padding: 16px; }
+  .complete-lesson { max-width: none; }
 }
 
 .short-examples-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; margin-top: 16px; }

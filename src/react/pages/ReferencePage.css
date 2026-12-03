@@ -87,6 +87,9 @@
   .reference-heading input, .technology-filter select { width: 100%; min-width: 0; }
   .technology-filter { width: 100%; }
   .reference-categories article { flex-direction: column; }
+  .reference-card { padding: 20px; }
+  .reference-categories summary { font-size: 15px; padding: 12px 14px; }
+  .reference-categories article > a { width: 100%; text-align: center; }
 }
 
 .reference-entry-body { min-width: 0; flex: 1; }

@@ -47,5 +47,6 @@
 }
 @media (max-width: 520px) {
   .catalog-card { grid-template-columns: 1fr; padding: 20px; }
-  .catalog-card > a { grid-column: auto; }
+  .catalog-card > a { grid-column: auto; width: 100%; text-align: center; }
+  .catalog-copy h2 { font-size: 28px; }
 }

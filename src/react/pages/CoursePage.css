@@ -59,4 +59,8 @@
 .level-empty { color: var(--muted); font-size: 14px; }
 
 @media (max-width: 900px) { .module-grid, .level-grid { grid-template-columns: 1fr; } }
-@media (max-width: 640px) { .course-hero { padding: 24px; } }
+@media (max-width: 640px) {
+  .course-hero { padding: 24px; }
+  .hero-actions .primary-button, .hero-actions .reference-link { width: 100%; justify-content: center; text-align: center; }
+  .module-grid li a { flex-direction: column; align-items: flex-start; }
+}

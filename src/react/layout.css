@@ -29,6 +29,8 @@
   padding: 0 16px;
   background: var(--surface);
   border-bottom: 1px solid var(--line-soft);
+  width: 100%;
+  max-width: 100%;
 }
 .platform-shell[data-theme="dark"] .topbar {
   background: #1d2a35;
@@ -237,7 +239,7 @@
   }
 }
 @media (max-width: 760px) {
-  .workspace { grid-template-columns: 1fr; }
+  .workspace { grid-template-columns: 1fr; min-height: auto; }
   .side-nav {
     position: static;
     max-height: none;
@@ -250,12 +252,18 @@
   }
   .side-label, .side-divider, .side-note { display: none; }
   .side-link { padding: 8px 12px; border-radius: 4px; font-size: 14px; }
-  .page-content { padding: 20px 16px 36px; }
-  .footer-links { margin-left: 0; width: 100%; }
+  .page-content { padding: 20px 16px 36px; overflow-x: clip; }
+  .site-footer { padding: 20px 16px; }
+  .footer-contact { flex-wrap: wrap; }
+  .footer-links { margin-left: 0; width: 100%; flex-wrap: wrap; }
 }
 @media (max-width: 480px) {
-  .topbar { padding: 0 10px; gap: 8px; }
+  .topbar { padding: 0 10px; gap: 8px; flex-wrap: wrap; min-height: 56px; height: auto; padding-top: 8px; padding-bottom: 8px; }
+  .brand { order: 1; }
+  .top-controls { order: 2; margin-left: auto; }
+  .topbar .global-search { order: 3; width: 100%; max-width: none; flex: 1 1 100%; }
   .brand-name { font-size: 20px; }
   .brand-name small { display: none; }
-  .topbar .global-search { max-width: none; }
+  .topic-bar a { padding: 10px 12px; font-size: 13px; }
+  .mobile-navigation, .mobile-backdrop { top: 104px; }
 }

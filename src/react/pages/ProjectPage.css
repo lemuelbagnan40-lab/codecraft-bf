@@ -87,4 +87,9 @@
   .project-layout { grid-template-columns: 1fr; }
   .side-panel { grid-row: 1; }
 }
-@media (max-width: 640px) { .project-heading, .panel, .todo-panel { padding: 20px; } .add-row { flex-direction: column; } }
+@media (max-width: 640px) {
+  .project-heading, .panel, .todo-panel { padding: 20px; }
+  .add-row { flex-direction: column; }
+  .task-list li { flex-direction: column; align-items: stretch; }
+  .delete-button { align-self: flex-end; }
+}
