@@ -1,7 +1,9 @@
-import { courses as legacyCourses } from '../legacy-courses.js';
+﻿import { courses as legacyCourses } from '../legacy-courses.js';
 import { cssCourse, cssLessons, cssModules } from './css.js';
 import { htmlLessons } from './html.js';
 import { javascriptCourse, javascriptLessons, javascriptModules } from './javascript.js';
+import { pythonLessons, pythonModules } from './python.js';
+import { phpLessons, phpModules } from './php.js';
 
 const slugify = (value) => value
   .normalize('NFD')
@@ -27,7 +29,7 @@ for (const lesson of htmlLessons) {
   lesson.related = lesson.related ?? [];
 }
 
-export const detailedLessons = [...htmlLessons, ...cssLessons, ...javascriptLessons];
+export const detailedLessons = [...htmlLessons, ...cssLessons, ...javascriptLessons, ...pythonLessons, ...phpLessons];
 
 export const legacyLessons = legacyCourses.flatMap((course) => {
   const courseId = course.id === 'js' ? 'javascript' : course.id;
@@ -70,7 +72,9 @@ const htmlModules = htmlModuleNames.map((module) => ({ id: module.id, title: mod
 export const courseCurricula = [
   modulesFor('html', 'HTML', htmlModules, allLessons.filter((lesson) => lesson.courseId === 'html')),
   modulesFor('css', 'CSS', cssModules, allLessons.filter((lesson) => lesson.courseId === 'css')),
-  modulesFor('javascript', 'JavaScript', javascriptModules, allLessons.filter((lesson) => lesson.courseId === 'javascript'))
+  modulesFor('javascript', 'JavaScript', javascriptModules, allLessons.filter((lesson) => lesson.courseId === 'javascript')),
+  modulesFor('python', 'Python', pythonModules, allLessons.filter((lesson) => lesson.courseId === 'python')),
+  modulesFor('php', 'PHP', phpModules, allLessons.filter((lesson) => lesson.courseId === 'php'))
 ];
 
 export function getDetailedLesson(courseId, slug) {

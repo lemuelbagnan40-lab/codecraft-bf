@@ -49,8 +49,8 @@ export default function HomePage() {
   return (
     <>
       <SeoHead
-        title="CodeCraft : apprendre HTML, CSS et JavaScript"
-        description="Apprends HTML, CSS et JavaScript avec des tutoriels clairs, des exemples 'Essaie toi-même', des exercices et des projets pratiques."
+        title="CodeCraft : apprendre HTML, CSS, JavaScript, Python et PHP"
+        description="Apprends HTML, CSS, JavaScript, Python et PHP avec des tutoriels clairs, des exemples pratiques, des exercices et des projets guidés."
         path="/"
       />
 
@@ -60,7 +60,7 @@ export default function HomePage() {
           <h1>Apprends à coder</h1>
           <p className="hero-lead">avec les langages du Web.</p>
           <p className="hero-text">
-            Des tutoriels simples, des exemples modifiables, des exercices et des projets pour apprendre HTML, CSS et JavaScript à ton rythme.
+            Des tutoriels simples, des exemples modifiables, des exercices et des projets pour apprendre HTML, CSS, JavaScript, Python et PHP à ton rythme.
           </p>
           <div className="hero-actions">
             {lastLesson ? (
@@ -160,6 +160,53 @@ button.addEventListener('click', () => {
         </div>
       </section>
 
+      <section className="language-band python-band">
+        <div className="band-copy">
+          <h2>Python</h2>
+          <p>Un langage clair pour automatiser, analyser et créer</p>
+          <div className="band-actions">
+            <a className="primary-button" href={sitePath('/cours/python')}>Apprendre Python</a>
+            <a className="secondary-link dark" href={sitePath('/reference')}>Référence Python</a>
+          </div>
+        </div>
+        <div className="band-code">
+          <div className="code-window">
+            <div className="code-window-title">Exemple Python</div>
+            <pre><code>{`nom = "Awa"
+fruits = ["mangue", "banane", "pomme"]
+
+for fruit in fruits:
+    print(nom, "aime", fruit)`}</code></pre>
+            <a className="primary-button small" href={sitePath('/cours/python')}>Essayer maintenant</a>
+          </div>
+        </div>
+      </section>
+
+      <section className="language-band php-band">
+        <div className="band-copy">
+          <h2>PHP</h2>
+          <p>Le langage serveur pour créer des sites dynamiques</p>
+          <div className="band-actions">
+            <a className="primary-button" href={sitePath('/cours/php')}>Apprendre PHP</a>
+            <a className="secondary-link" href={sitePath('/reference')}>Référence PHP</a>
+          </div>
+        </div>
+        <div className="band-code">
+          <div className="code-window dark-code">
+            <div className="code-window-title">Exemple PHP</div>
+            <pre><code>{`<?php
+$nom = "Awa";
+$fruits = ["mangue", "banane", "pomme"];
+
+foreach ($fruits as $fruit) {
+  echo $nom . " aime " . $fruit . "\n";
+}
+?>`}</code></pre>
+            <a className="primary-button small" href={sitePath('/cours/php')}>Essayer maintenant</a>
+          </div>
+        </div>
+      </section>
+
       <section className="features">
         <div className="section-title">
           <h2>Pourquoi apprendre avec CodeCraft ?</h2>
@@ -188,7 +235,7 @@ button.addEventListener('click', () => {
       <section className="courses-overview">
         <div className="section-title">
           <h2>Commence ton parcours</h2>
-          <p>Choisis un langage et avance étape par étape.</p>
+          <p>Choisis un langage et avance étape par étape, du front-end au back-end.</p>
         </div>
         <div className="course-cards">
           {learningPaths.map((path) => (

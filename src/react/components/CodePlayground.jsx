@@ -1,14 +1,27 @@
 import { useEffect, useRef, useState } from 'react';
 import './CodePlayground.css';
 
-const tabs = [
+const WEB_TABS = [
   { id: 'html', label: 'HTML' },
   { id: 'css', label: 'CSS' },
   { id: 'javascript', label: 'JavaScript' }
 ];
 
+function tabsForExample(example) {
+  const keys = Object.keys(example?.files ?? {});
+  const extra = keys.filter((k) => !['html', 'css', 'javascript'].includes(k));
+  if (extra.length > 0 && !keys.includes('html') && !keys.includes('css') && !keys.includes('javascript')) {
+    return extra.map((id) => ({ id, label: id === 'python' ? 'Python' : id === 'php' ? 'PHP' : id.toUpperCase() }));
+  }
+  return WEB_TABS.filter((tab) => keys.includes(tab.id)).length ? WEB_TABS.filter((tab) => keys.includes(tab.id) || ['html','css','javascript'].includes(tab.id)) : WEB_TABS;
+}
+
+function isWebExample(files) {
+  return ['html', 'css', 'javascript'].some((k) => Object.prototype.hasOwnProperty.call(files, k));
+}
+
 function previewDocument(files) {
-  const script = files.javascript
+  const script = (files.javascript ?? '')
     .replace(/<\/script/gi, '\\x3C/script')
     .replace(/<script/gi, '\\x3Cscript');
   const reporter = [
@@ -34,31 +47,35 @@ function previewDocument(files) {
     '<!doctype html><html lang="fr"><head><meta charset="utf-8">',
     '<meta name="viewport" content="width=device-width,initial-scale=1">',
     `<meta http-equiv="Content-Security-Policy" content="${policy}">`,
-    `<style>body{font:15px system-ui,sans-serif;color:#26372d;padding:18px;line-height:1.6}img{max-width:100%;height:auto}${files.css}</style>`,
-    '</head><body>', files.html, reporter, '</body></html>'
+    `<style>body{font:15px system-ui,sans-serif;color:#26372d;padding:18px;line-height:1.6}img{max-width:100%;height:auto}${files.css ?? ''}</style>`,
+    '</head><body>', files.html ?? '', reporter, '</body></html>'
   ].join('\n');
 }
 
 function readDraft(exampleId, defaults) {
   const draftKey = `webschool-editor-${exampleId}`;
+  const keys = Object.keys(defaults ?? {});
   try {
     const saved = localStorage.getItem(draftKey) ?? localStorage.getItem(`weblearn-editor-${exampleId}`);
     const parsed = saved ? JSON.parse(saved) : null;
-    if (parsed && ['html', 'css', 'javascript'].every((key) => typeof parsed[key] === 'string')) {
+    if (parsed && keys.length && keys.every((key) => typeof parsed[key] === 'string')) {
       localStorage.setItem(draftKey, saved);
       return { files: parsed, status: 'Brouillon local restauré.' };
     }
   } catch (error) {
-    console.error('Impossible de restaurer le brouillon de l’éditeur.', error);
-    return { files: defaults, status: 'Le brouillon local est illisible; l’exemple original est chargé.' };
+    console.error('Impossible de restaurer le brouillon de l\'éditeur.', error);
+    return { files: defaults, status: 'Le brouillon local est illisible; l\'exemple original est chargé.' };
   }
   return { files: defaults, status: 'Modifie le code, puis exécute ton exemple.' };
 }
 
 export default function CodePlayground({ example, title = 'Exemple interactif' }) {
+  const tabs = tabsForExample(example);
+  const webMode = isWebExample(example.files ?? {});
+  const defaultTab = tabs.find((t) => Object.prototype.hasOwnProperty.call(example.files ?? {}, t.id))?.id ?? tabs[0]?.id ?? 'html';
   const [files, setFiles] = useState(example.files);
   const [editorReady, setEditorReady] = useState(false);
-  const [activeTab, setActiveTab] = useState('html');
+  const [activeTab, setActiveTab] = useState(defaultTab);
   const [executedDocument, setExecutedDocument] = useState('');
   const [status, setStatus] = useState('Modifie le code, puis exécute ton exemple.');
   const [runtimeError, setRuntimeError] = useState('');
@@ -68,11 +85,14 @@ export default function CodePlayground({ example, title = 'Exemple interactif' }
 
   useEffect(() => {
     const draft = readDraft(example.id, example.files);
+    const nextTabs = tabsForExample(example);
+    const nextDefault = nextTabs.find((t) => Object.prototype.hasOwnProperty.call(example.files ?? {}, t.id))?.id ?? nextTabs[0]?.id ?? 'html';
     setFiles(draft.files);
+    setActiveTab(nextDefault);
     setStatus(draft.status);
     setEditorReady(true);
     setRuntimeError('');
-    setExecutedDocument(previewDocument(draft.files));
+    setExecutedDocument(isWebExample(example.files ?? {}) ? previewDocument(draft.files) : '');
   }, [example.id, example.files]);
 
   useEffect(() => {
@@ -91,12 +111,17 @@ export default function CodePlayground({ example, title = 'Exemple interactif' }
 
   function runExample(nextFiles = files) {
     setRuntimeError('');
+    if (!webMode) {
+      try { localStorage.setItem(draftKey, JSON.stringify(nextFiles)); } catch {}
+      setStatus('Exemple enregistré. Python/PHP s\'exécutent dans un environnement local : copie le code pour l\'essayer.');
+      return;
+    }
     setStatus('Exécution…');
     try {
       localStorage.setItem(draftKey, JSON.stringify(nextFiles));
     } catch (error) {
-      console.error('Impossible d’enregistrer le brouillon de l’éditeur.', error);
-      setStatus('Exécution… Le navigateur ne permet pas de sauvegarder le brouillon.');
+      console.error('Impossible d\'enregistrer le brouillon de l\'éditeur.', error);
+      setStatus('Exécution. Le navigateur ne permet pas de sauvegarder le brouillon.');
     }
     setExecutedDocument(previewDocument(nextFiles));
   }
@@ -113,19 +138,19 @@ export default function CodePlayground({ example, title = 'Exemple interactif' }
       console.error('Impossible de supprimer le brouillon de l’éditeur.', error);
       setStatus('Exemple réinitialisé; le navigateur n’a pas supprimé le brouillon enregistré.');
     }
-    setExecutedDocument(previewDocument(nextFiles));
+    setExecutedDocument(isWebExample(example.files ?? {}) ? previewDocument(nextFiles) : '');
   }
 
   function clearCurrentFile() {
     const nextFiles = { ...files, [activeTab]: '' };
     setFiles(nextFiles);
-    setStatus(`${tabs.find((tab) => tab.id === activeTab).label} effacé. Exécute pour actualiser l’aperçu.`);
+    setStatus(`${tabs.find((tab) => tab.id === activeTab)?.label ?? activeTab} effacé.`);
   }
 
   async function copyCurrentFile() {
     try {
       await navigator.clipboard.writeText(files[activeTab]);
-      setStatus(`${tabs.find((tab) => tab.id === activeTab).label} copié.`);
+      setStatus(`${tabs.find((tab) => tab.id === activeTab)?.label ?? activeTab} copié.`);
     } catch (error) {
       console.error('Impossible de copier le code dans le presse-papiers.', error);
       setStatus('Copie indisponible ici. Sélectionne le code pour le copier.');
@@ -166,7 +191,7 @@ export default function CodePlayground({ example, title = 'Exemple interactif' }
           </div>
         </div>
         <label className="visually-hidden" htmlFor={`${example.id}-editor`}>
-          Code {tabs.find((tab) => tab.id === activeTab).label}
+          Code {tabs.find((tab) => tab.id === activeTab)?.label ?? activeTab}
         </label>
         <textarea
           id={`${example.id}-editor`}
@@ -183,16 +208,25 @@ export default function CodePlayground({ example, title = 'Exemple interactif' }
           <span className="run-status" role="status">{status}</span>
         </div>
       </div>
-      <div className="preview-heading"><h3>Résultat</h3><span>Exécution isolée</span></div>
-      {runtimeError && <p className="runtime-error" role="alert"><strong>Erreur JavaScript :</strong> {runtimeError}</p>}
-      <iframe
-        ref={preview}
-        title={`Résultat de l’exemple : ${title}`}
-        sandbox="allow-scripts"
-        referrerPolicy="no-referrer"
-        srcDoc={executedDocument}
-      />
-      <p className="sandbox-note">Cet exemple s’exécute dans une iframe isolée. Il ne peut pas lire les données de CodeCraft ni soumettre un formulaire.</p>
+      {webMode ? (
+        <>
+          <div className="preview-heading"><h3>Résultat</h3><span>Exécution isolée</span></div>
+          {runtimeError && <p className="runtime-error" role="alert"><strong>Erreur JavaScript :</strong> {runtimeError}</p>}
+          <iframe
+            ref={preview}
+            title={`Résultat de l'exemple : ${title}`}
+            sandbox="allow-scripts"
+            referrerPolicy="no-referrer"
+            srcDoc={executedDocument}
+          />
+          <p className="sandbox-note">Cet exemple s'exécute dans une iframe isolée. Il ne peut pas lire les données de CodeCraft ni soumettre un formulaire.</p>
+        </>
+      ) : (
+        <div className="static-preview-note">
+          <div className="preview-heading"><h3>Aperçu</h3><span>Code à exécuter localement</span></div>
+          <p>Cet exemple {tabs[0]?.label ?? ''} est affiché en édition. Pour l'exécuter, copie le code dans ton environnement local (terminal, serveur PHP, etc.).</p>
+        </div>
+      )}
     </section>
   );
 }

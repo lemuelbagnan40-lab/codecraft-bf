@@ -38,7 +38,7 @@ export default function ReferencePage() {
     <>
       <SeoHead
         title="Références HTML, CSS, JavaScript et APIs Web — CodeCraft"
-        description="Consulte des fiches de référence HTML, CSS, JavaScript et APIs Web, reliées à la documentation MDN."
+        description="Consulte des fiches de référence HTML, CSS, JavaScript, Python, PHP et APIs Web, avec syntaxe, exemples et liens officiels."
         path="/reference"
       />
       <header className="page-heading">
@@ -51,7 +51,7 @@ export default function ReferencePage() {
             id={reference.id}
             className="reference-card"
             key={reference.id}
-            style={{ '--reference-color': reference.technology === 'html' ? '#b84f2c' : reference.technology === 'css' ? '#2569a8' : reference.technology === 'javascript' ? '#956e11' : '#54745a' }}
+            style={{ '--reference-color': reference.technology === 'html' ? '#b84f2c' : reference.technology === 'css' ? '#2569a8' : reference.technology === 'javascript' ? '#956e11' : reference.technology === 'python' ? '#3776ab' : reference.technology === 'php' ? '#777bb4' : '#54745a' }}
           >
             <span className="reference-symbol">&lt;/&gt;</span><h2>{reference.title}</h2><p>{reference.description}</p>
             <ul>{reference.links.map((link) => <li key={link.href}><a href={link.href} target="_blank" rel="noreferrer">{link.label}<span aria-hidden="true">↗</span></a></li>)}</ul>
@@ -67,7 +67,7 @@ export default function ReferencePage() {
         </div>
         <label className="technology-filter" htmlFor="reference-technology">Technologie
           <select id="reference-technology" value={technology} onChange={(event) => setTechnology(event.target.value)}>
-            <option value="all">Toutes</option><option value="css">CSS</option><option value="javascript">JavaScript</option><option value="web">APIs Web</option>
+            <option value="all">Toutes</option><option value="css">CSS</option><option value="javascript">JavaScript</option><option value="python">Python</option><option value="php">PHP</option><option value="web">APIs Web</option>
           </select>
         </label>
         <div className="reference-categories">

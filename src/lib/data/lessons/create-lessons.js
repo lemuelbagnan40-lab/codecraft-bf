@@ -16,12 +16,15 @@ export function createCourseLessons(courseId, modules) {
     const takeaways = lesson.takeaways
       ?? lesson.summary
       ?? [lesson.explanation, lesson.goodPractice, lesson.callout].filter(Boolean).slice(0, 4);
+    const fileKey = lesson.example?.files?.[courseId]
+      ? courseId
+      : courseId === 'javascript' ? 'javascript' : courseId === 'css' ? 'css' : 'html';
     const shortExamples = lesson.shortExamples ?? [
       lesson.syntax ? { title: 'Syntaxe', code: lesson.syntax, note: lesson.lineByLine ?? lesson.explanation } : null,
-      lesson.example?.files?.[courseId === 'javascript' ? 'javascript' : courseId === 'css' ? 'css' : 'html']
+      lesson.example?.files?.[fileKey]
         ? {
             title: 'Exemple court',
-            code: lesson.example.files[courseId === 'javascript' ? 'javascript' : courseId === 'css' ? 'css' : 'html'],
+            code: lesson.example.files[fileKey],
             note: lesson.example.expectedResult
           }
         : null
@@ -47,7 +50,7 @@ export function createCourseLessons(courseId, modules) {
         {
           title: 'Lire l’exemple pas à pas',
           body: lesson.lineByLine,
-          code: lesson.example.files[courseId === 'javascript' ? 'javascript' : lesson.example.files.css || lesson.example.files.html],
+          code: lesson.example.files[fileKey] ?? lesson.example.files[courseId === 'javascript' ? 'javascript' : lesson.example.files.css || lesson.example.files.html],
           explanation: lesson.goodPractice
         },
         { title: 'Méthode et bonnes pratiques', body: lesson.goodPractice, callout: lesson.callout }

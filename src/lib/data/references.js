@@ -15,6 +15,14 @@ export const references = [
   { id: 'web-apis', title: 'APIs du navigateur', description: 'Interfaces web natives disponibles dans les navigateurs.', technology: 'web', keywords: ['DOM', 'Fetch', 'localStorage', 'navigateur'], links: [
     { label: 'Référence des APIs Web', href: 'https://developer.mozilla.org/fr/docs/Web/API' },
     { label: 'Guide Fetch API', href: 'https://developer.mozilla.org/fr/docs/Web/API/Fetch_API/Using_Fetch' }
+  ] },
+  { id: 'python', title: 'Python', description: 'Syntaxe, types, structures de données et bibliothèque standard.', technology: 'python', keywords: ['python', 'listes', 'dictionnaires', 'fonctions'], links: [
+    { label: 'Documentation Python (FR)', href: 'https://docs.python.org/fr/3/' },
+    { label: 'Tutoriel Python', href: 'https://docs.python.org/fr/3/tutorial/' }
+  ] },
+  { id: 'php', title: 'PHP', description: 'Syntaxe serveur, tableaux, formulaires et fonctions PHP.', technology: 'php', keywords: ['php', 'tableaux', 'formulaires', 'sécurité'], links: [
+    { label: 'Manuel PHP (FR)', href: 'https://www.php.net/manual/fr/' },
+    { label: 'Référence des fonctions PHP', href: 'https://www.php.net/manual/fr/funcref.php' }
   ] }
 ];
 
@@ -135,6 +143,16 @@ function commonMistakeFor(technology, title) {
     if (lower.includes('map') || lower.includes('filter') || lower.includes('reduce')) return 'Oublier que ces méthodes attendent un callback et que reduce a souvent besoin d’une valeur initiale.';
     if (lower.includes('json')) return 'Oublier que JSON.parse peut échouer sur une chaîne invalide.';
     return 'Vérifier le type de valeur, la valeur de retour et les cas d’erreur.';
+  }
+  if (technology === 'python') {
+    if (lower.includes('boucle') || lower.includes('for') || lower.includes('while')) return 'Oublier l’indentation du bloc ou créer une boucle infinie.';
+    if (lower.includes('diction')) return 'Accéder à une clé inexistante sans get() ou vérification.';
+    return 'Vérifier l’indentation, les deux-points et le type des valeurs.';
+  }
+  if (technology === 'php') {
+    if (lower.includes('form') || lower.includes('sécur') || lower.includes('htmlspecialchars')) return 'Afficher une entrée utilisateur sans validation ni échappement.';
+    if (lower.includes('compar')) return 'Utiliser == au lieu de === quand le type doit aussi être vérifié.';
+    return 'Vérifier le $ devant les variables, les point-virgules et l’échappement HTML.';
   }
   return 'Vérifier la compatibilité, les permissions et le contexte d’exécution.';
 }

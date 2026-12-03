@@ -78,3 +78,5 @@
   .playground iframe { height: 240px; }
   .playground.fullscreen { inset: 0; border-radius: 0; }
 }
+
+.static-preview-note p { margin: 0; padding: 16px; font-size: 14px; color: var(--muted); line-height: 1.6; background: var(--bg-soft); }

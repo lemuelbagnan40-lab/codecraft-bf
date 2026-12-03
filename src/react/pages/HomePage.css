@@ -100,6 +100,11 @@
 .html-band { background: #d9eee1; color: #000; }
 .css-band { background: #fff4a3; color: #000; }
 .js-band { background: #282a35; color: #fff; }
+.python-band { background: #e8f1f8; color: #000; }
+.php-band { background: #ececf7; color: #000; }
+.platform-shell[data-theme="dark"] .python-band { background: #1a2d3d; color: #f1f1f1; }
+.platform-shell[data-theme="dark"] .php-band { background: #25263a; color: #f1f1f1; }
+
 .platform-shell[data-theme="dark"] .html-band { background: #183426; color: #f1f1f1; }
 .platform-shell[data-theme="dark"] .css-band { background: #3b3618; color: #f1f1f1; }
 .platform-shell[data-theme="dark"] .js-band { background: #0d1721; }
@@ -190,6 +195,12 @@
 .feature-card p { margin: 0; color: var(--muted); line-height: 1.6; font-size: 15px; }
 
 .course-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 20px;
+}
+/* legacy override */
+.course-cards-old {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 20px;

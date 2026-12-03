@@ -25,6 +25,8 @@ const topics = [
   { path: '/cours/html', label: 'HTML' },
   { path: '/cours/css', label: 'CSS' },
   { path: '/cours/javascript', label: 'JAVASCRIPT' },
+  { path: '/cours/python', label: 'PYTHON' },
+  { path: '/cours/php', label: 'PHP' },
   { path: '/projets', label: 'PROJETS' },
   { path: '/reference', label: 'RÉFÉRENCES' },
   { path: '/progression', label: 'MA PROGRESSION' }
@@ -140,6 +142,8 @@ export default function PlatformLayout({ children }) {
           <NavigationLink path="/cours/html" currentPath={currentPath} className="side-link"><span className="course-dot html-dot" />Apprendre HTML</NavigationLink>
           <NavigationLink path="/cours/css" currentPath={currentPath} className="side-link"><span className="course-dot css-dot" />Apprendre CSS</NavigationLink>
           <NavigationLink path="/cours/javascript" currentPath={currentPath} className="side-link"><span className="course-dot js-dot" />Apprendre JavaScript</NavigationLink>
+          <NavigationLink path="/cours/python" currentPath={currentPath} className="side-link"><span className="course-dot py-dot" />Apprendre Python</NavigationLink>
+          <NavigationLink path="/cours/php" currentPath={currentPath} className="side-link"><span className="course-dot php-dot" />Apprendre PHP</NavigationLink>
           <div className="side-divider" />
           <p className="side-label">Pratiquer</p>
           <NavigationLink path="/projets" currentPath={currentPath} className="side-link">Projets pratiques</NavigationLink>

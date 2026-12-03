@@ -1,8 +1,4 @@
-/**
- * Catalogue éditorial léger utilisé par l'accueil, la recherche et les routes
- * de cours. Le contenu détaillé reste séparé dans les chapitres pédagogiques.
- */
-import { getCourseLessons } from './lessons/course-index.js';
+﻿import { getCourseLessons } from './lessons/course-index.js';
 
 function lessonCountsFor(courseId) {
   const lessons = getCourseLessons(courseId);
@@ -31,9 +27,9 @@ export const learningPaths = [
     id: 'css',
     title: 'CSS',
     subtitle: 'Le style et la mise en page',
-    description: 'Travaille les couleurs, la typographie et les mises en page flexibles, puis adapte tes interfaces aux différentes tailles d’écran.',
+    description: 'Travaille les couleurs, la typographie et les mises en page flexibles, puis adapte tes interfaces aux différentes tailles d\'écran.',
     color: '#2569a8',
-    symbol: '✳',
+    symbol: 'CSS',
     lessonCount: getCourseLessons('css').length,
     lessonCounts: lessonCountsFor('css'),
     referenceUrl: 'https://developer.mozilla.org/fr/docs/Learn_web_development/Core/Styling_basics',
@@ -53,6 +49,32 @@ export const learningPaths = [
     referenceUrl: 'https://developer.mozilla.org/fr/docs/Learn_web_development/Core/Scripting',
     topics: ['variables', 'types', 'fonctions', 'conditions', 'boucles', 'tableaux', 'objets', 'DOM', 'événements', 'promesses', 'modules'],
     outcomes: ['Écrire des fonctions et utiliser des tableaux', 'Mettre à jour une page avec le DOM', 'Réagir aux événements du navigateur']
+  },
+  {
+    id: 'python',
+    title: 'Python',
+    subtitle: 'Un langage clair et polyvalent',
+    description: 'Découvre la syntaxe Python, les structures de données, les fonctions et la logique de programmation pour automatiser et résoudre des problèmes.',
+    color: '#3776ab',
+    symbol: 'PY',
+    lessonCount: getCourseLessons('python').length,
+    lessonCounts: lessonCountsFor('python'),
+    referenceUrl: 'https://docs.python.org/fr/3/',
+    topics: ['variables', 'types', 'conditions', 'boucles', 'fonctions', 'listes', 'dictionnaires', 'tuples', 'scripts', 'syntaxe'],
+    outcomes: ['Écrire des scripts Python lisibles', 'Utiliser listes, dictionnaires et fonctions', 'Appliquer la logique conditionnelle et les boucles']
+  },
+  {
+    id: 'php',
+    title: 'PHP',
+    subtitle: 'Le backend du Web dynamique',
+    description: 'Apprends les bases de PHP pour créer des pages dynamiques côté serveur, traiter des formulaires et manipuler des données en toute sécurité.',
+    color: '#777bb4',
+    symbol: 'PHP',
+    lessonCount: getCourseLessons('php').length,
+    lessonCounts: lessonCountsFor('php'),
+    referenceUrl: 'https://www.php.net/manual/fr/',
+    topics: ['variables', 'types', 'conditions', 'boucles', 'fonctions', 'tableaux', 'formulaires', '$_POST', 'sécurité', 'htmlspecialchars'],
+    outcomes: ['Écrire des scripts PHP côté serveur', 'Traiter des formulaires et des tableaux', 'Appliquer les bases de la sécurité à l’affichage']
   }
 ];
 

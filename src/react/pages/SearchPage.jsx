@@ -9,6 +9,8 @@ const technologies = [
   { id: 'html', label: 'HTML' },
   { id: 'css', label: 'CSS' },
   { id: 'javascript', label: 'JavaScript' },
+  { id: 'python', label: 'Python' },
+  { id: 'php', label: 'PHP' },
   { id: 'web', label: 'APIs Web' }
 ];
 const types = [

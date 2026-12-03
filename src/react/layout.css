@@ -267,3 +267,6 @@
   .topic-bar a { padding: 10px 12px; font-size: 13px; }
   .mobile-navigation, .mobile-backdrop { top: 104px; }
 }
+
+.course-dot.py-dot { background: #3776ab; }
+.course-dot.php-dot { background: #777bb4; }
