@@ -94,7 +94,9 @@
   align-items: center;
   padding: 56px 32px;
   margin: 0 -32px;
+  overflow: clip;
 }
+.band-code { min-width: 0; max-width: 100%; }
 .html-band { background: #d9eee1; color: #000; }
 .css-band { background: #fff4a3; color: #000; }
 .js-band { background: #282a35; color: #fff; }
@@ -102,13 +104,14 @@
 .platform-shell[data-theme="dark"] .css-band { background: #3b3618; color: #f1f1f1; }
 .platform-shell[data-theme="dark"] .js-band { background: #0d1721; }
 
-.band-copy { text-align: center; padding: 16px; }
+.band-copy { text-align: center; padding: 16px; min-width: 0; max-width: 100%; }
 .band-copy h2 {
   margin: 0;
   font-size: clamp(56px, 8vw, 90px);
   font-weight: 800;
   line-height: 1;
   letter-spacing: -2px;
+  overflow-wrap: anywhere;
 }
 .band-copy p {
   margin: 16px 0 0;
@@ -237,7 +240,12 @@
   .hero-example { max-width: 720px; width: 100%; margin: 0 auto; }
 }
 @media (max-width: 760px) {
-  .language-band { margin: 0 -16px; padding: 40px 16px; }
+  .language-band { margin: 0 -16px; padding: 40px 16px; gap: 24px; }
+  .band-copy { padding: 0; }
+  .band-copy h2 { font-size: clamp(44px, 15vw, 64px); letter-spacing: -1px; }
+  .band-copy p { font-size: 18px; }
+  .band-actions .primary-button, .secondary-link { width: 100%; max-width: 280px; }
+  .code-window { padding: 14px; }
   .course-cards { grid-template-columns: 1fr; }
   .course-pick p { min-height: 0; }
   .project-callout { flex-direction: column; align-items: stretch; text-align: left; }
