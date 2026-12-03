@@ -120,8 +120,39 @@ const referenceGroups = [
     ['IntersectionObserver et ResizeObserver', 'Observent visibilité et dimensions sans polling manuel.', 'new IntersectionObserver(callback);', 'https://developer.mozilla.org/fr/docs/Web/API/IntersectionObserver'],
     ['Web Workers, Canvas et Drag and Drop', 'Délèguent du calcul, dessinent et gèrent le glisser-déposer.', 'worker.postMessage(donnees);', 'https://developer.mozilla.org/fr/docs/Web/API'],
     ['Web Components', 'Créent des éléments personnalisés avec une encapsulation optionnelle.', 'customElements.define("mon-badge", MonBadge);', 'https://developer.mozilla.org/fr/docs/Web/API/Web_components']
-  ] }
-];
+  ] },
+  { technology: 'python', category: 'Bases Python', items: [
+    ['print() et input()', 'Affiche une sortie ou lit une entrée texte.', 'nom = input("Nom: ")\\nprint("Bonjour", nom)', 'https://docs.python.org/fr/3/library/functions.html#print'],
+    ['Variables et types', 'Stocke des valeurs int, float, str, bool ou None.', 'age = 20\\nnom = "Awa"', 'https://docs.python.org/fr/3/tutorial/introduction.html'],
+    ['Conditions if/elif/else', 'Exécute un bloc selon un test booléen.', 'if age >= 18:\\n    print("Adulte")', 'https://docs.python.org/fr/3/tutorial/controlflow.html#if-statements'],
+    ['Boucles for et while', 'Répète un bloc sur un itérable ou une condition.', 'for i in range(3):\\n    print(i)', 'https://docs.python.org/fr/3/tutorial/controlflow.html#for-statements'],
+    ['Fonctions def/return', 'Regroupe une logique réutilisable.', 'def total(a, b):\\n    return a + b', 'https://docs.python.org/fr/3/tutorial/controlflow.html#defining-functions'],
+    ['Listes et dictionnaires', 'Stocke des collections ordonnées ou des paires clé-valeur.', 'user = {"nom": "Awa"}\\nprint(user.get("nom"))', 'https://docs.python.org/fr/3/tutorial/datastructures.html']
+  ] },
+  { technology: 'python', category: 'Python intermédiaire & avancé', items: [
+    ['Fichiers et pathlib', 'Lit/écrit des fichiers avec with et encoding UTF-8.', 'from pathlib import Path\\nPath("a.txt").write_text("ok", encoding="utf-8")', 'https://docs.python.org/fr/3/tutorial/inputoutput.html#reading-and-writing-files'],
+    ['Exceptions try/except', 'Gère les erreurs attendues sans masquer les bugs.', 'try:\\n    int("x")\\nexcept ValueError:\\n    print("invalide")', 'https://docs.python.org/fr/3/tutorial/errors.html'],
+    ['Modules et venv', 'Structure le code et isole les dépendances.', 'python -m venv .venv\\npip install requests', 'https://docs.python.org/fr/3/tutorial/venv.html'],
+    ['Classes et objets', 'Regroupe données et comportements avec class.', 'class User:\\n    def __init__(self, nom):\\n        self.nom = nom', 'https://docs.python.org/fr/3/tutorial/classes.html'],
+    ['Dataclasses', 'Réduit le boilerplate des objets de données.', 'from dataclasses import dataclass\\n@dataclass\\nclass Point:\\n    x: int', 'https://docs.python.org/fr/3/library/dataclasses.html'],
+    ['Tests avec pytest', 'Vérifie le comportement avec des assertions.', 'def test_add():\\n    assert 1 + 1 == 2', 'https://docs.pytest.org/en/stable/']
+  ] },
+  { technology: 'php', category: 'Bases PHP', items: [
+    ['echo et variables', 'Affiche une valeur ; les variables commencent par $.', '<?php\\n$nom = "Awa";\\necho $nom;', 'https://www.php.net/manual/fr/language.variables.php'],
+    ['Types et comparaisons', 'Utilise === pour comparer valeur et type.', 'var_dump(0 === "0");', 'https://www.php.net/manual/fr/language.types.php'],
+    ['Conditions et boucles', 'Contrôle le flux avec if, for, foreach, while.', 'foreach ($items as $item) { echo $item; }', 'https://www.php.net/manual/fr/control-structures.foreach.php'],
+    ['Fonctions', 'Déclare un comportement réutilisable avec function.', 'function addition($a, $b) { return $a + $b; }', 'https://www.php.net/manual/fr/language.functions.php'],
+    ['Tableaux associatifs', 'Associe des clés à des valeurs avec =>.', '$user = ["nom" => "Awa"];', 'https://www.php.net/manual/fr/language.types.array.php'],
+    ['Formulaires et sécurité', 'Lit $_POST/$_GET et échappe la sortie HTML.', '$nom = htmlspecialchars($_POST["nom"] ?? "", ENT_QUOTES, "UTF-8");', 'https://www.php.net/manual/fr/function.htmlspecialchars.php']
+  ] },
+  { technology: 'php', category: 'PHP intermédiaire & avancé', items: [
+    ['Validation avec filter_var', 'Valide email, int, URL avant traitement.', '$ok = filter_var($email, FILTER_VALIDATE_EMAIL);', 'https://www.php.net/manual/fr/function.filter-var.php'],
+    ['Sessions', 'Conserve l’état utilisateur entre requêtes.', 'session_start();\\n$_SESSION["user"] = "Awa";', 'https://www.php.net/manual/fr/book.session.php'],
+    ['PDO et requêtes préparées', 'Accède à la DB sans injection SQL.', '$stmt = $pdo->prepare("SELECT * FROM users WHERE id=:id");\\n$stmt->execute(["id"=>$id]);', 'https://www.php.net/manual/fr/book.pdo.php'],
+    ['Exceptions', 'Signale et gère les erreurs proprement.', 'try { /* ... */ } catch (Throwable $e) { /* ... */ }', 'https://www.php.net/manual/fr/language.exceptions.php'],
+    ['Composer et PSR-4', 'Gère les dépendances et l’autoloading.', '{ "autoload": { "psr-4": { "App\\\\\\\\": "src/" } } }', 'https://getcomposer.org/doc/'],
+    ['API JSON', 'Renvoie des réponses JSON et codes HTTP.', 'header("Content-Type: application/json");\\necho json_encode(["ok"=>true]);', 'https://www.php.net/manual/fr/function.json-encode.php']
+  ] },];
 
 function makeSyntax(technology, title, example) {
   if (technology === 'css') return example.includes('{') ? example.split('\n')[0] : example;

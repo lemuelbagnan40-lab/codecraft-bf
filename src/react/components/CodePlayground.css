@@ -80,3 +80,7 @@
 }
 
 .static-preview-note p { margin: 0; padding: 16px; font-size: 14px; color: var(--muted); line-height: 1.6; background: var(--bg-soft); }
+
+.python-output { margin: 0; padding: 16px; background: #1b2b22; color: #d9efe2; font: 13px/1.6 Consolas, ui-monospace, monospace; overflow: auto; max-height: 320px; white-space: pre-wrap; word-break: break-word; border-top: 1px solid var(--line); }
+.python-output.runtime-error { background: #3b1212; color: #ffd7d7; }
+.run-button:disabled { opacity: .65; cursor: wait; }

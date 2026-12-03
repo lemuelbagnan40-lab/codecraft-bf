@@ -1,4 +1,4 @@
-﻿import { getCourseLessons } from './lessons/course-index.js';
+import { getCourseLessons } from './lessons/course-index.js';
 
 function lessonCountsFor(courseId) {
   const lessons = getCourseLessons(courseId);
@@ -60,8 +60,8 @@ export const learningPaths = [
     lessonCount: getCourseLessons('python').length,
     lessonCounts: lessonCountsFor('python'),
     referenceUrl: 'https://docs.python.org/fr/3/',
-    topics: ['variables', 'types', 'conditions', 'boucles', 'fonctions', 'listes', 'dictionnaires', 'tuples', 'scripts', 'syntaxe'],
-    outcomes: ['Écrire des scripts Python lisibles', 'Utiliser listes, dictionnaires et fonctions', 'Appliquer la logique conditionnelle et les boucles']
+    topics: ['variables', 'types', 'conditions', 'boucles', 'fonctions', 'listes', 'dictionnaires', 'fichiers', 'exceptions', 'modules', 'venv', 'POO', 'dataclasses', 'pytest'],
+    outcomes: ['Écrire des scripts Python lisibles et structurés', 'Manipuler fichiers, exceptions, modules et environnements virtuels', 'Modéliser avec la POO et valider avec des tests']
   },
   {
     id: 'php',
@@ -73,8 +73,8 @@ export const learningPaths = [
     lessonCount: getCourseLessons('php').length,
     lessonCounts: lessonCountsFor('php'),
     referenceUrl: 'https://www.php.net/manual/fr/',
-    topics: ['variables', 'types', 'conditions', 'boucles', 'fonctions', 'tableaux', 'formulaires', '$_POST', 'sécurité', 'htmlspecialchars'],
-    outcomes: ['Écrire des scripts PHP côté serveur', 'Traiter des formulaires et des tableaux', 'Appliquer les bases de la sécurité à l’affichage']
+    topics: ['variables', 'types', 'fonctions', 'tableaux', 'formulaires', 'validation', 'sessions', 'PDO', 'SQL', 'Composer', 'PSR-4', 'sécurité'],
+    outcomes: ['Écrire des scripts PHP côté serveur robustes', 'Valider les entrées, gérer sessions et bases de données avec PDO', 'Structurer un projet avec Composer et une architecture claire']
   }
 ];
 

@@ -24,10 +24,11 @@ test('every detailed lesson has an example and three progressive exercises', () 
 test('course navigation contains every detailed lesson under unique stable ids', () => {
   const ids = allLessons.map((lesson) => lesson.id);
   assert.equal(new Set(ids).size, ids.length);
-  for (const [courseId, expected] of [['css', 14], ['javascript', 18], ['python', 6], ['php', 5]]) {
+  for (const [courseId, expected] of [['css', 14], ['javascript', 18], ['python', 13], ['php', 10]]) {
     const course = courseCurricula.find((item) => item.id === courseId);
     const count = course.modules.filter((module) => !module.id.startsWith('legacy-')).flatMap((module) => module.lessons).length;
     assert.equal(count, expected, `${courseId} detailed lesson count`);
   }
 });
+
 
