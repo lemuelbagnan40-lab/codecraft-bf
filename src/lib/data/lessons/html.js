@@ -16,7 +16,22 @@ export const htmlLessons = [
       { id: 'html-structure-qcm', type: 'multiple-choice', level: 'Facile', prompt: 'Quel élément contient le contenu principal visible de la page ?', options: [{ id: 'head', label: '<head>' }, { id: 'body', label: '<body>' }, { id: 'title', label: '<title>' }], correctOptionId: 'body', explanation: '<body> contient le contenu affiché dans la page.' },
       { id: 'html-lang', type: 'short-answer', level: 'Facile', prompt: 'Quel attribut indique la langue principale du document ?', acceptedAnswers: ['lang'], hint: 'Il se place généralement sur l’élément html.', explanation: 'L’attribut lang, par exemple lang="fr", indique la langue aux outils d’assistance et aux navigateurs.' },
       { id: 'html-doctype', type: 'code', level: 'Défi', prompt: 'Écris l’annonce du type de document HTML moderne.', requiredSnippets: ['<!doctype html>'], hint: 'Cette déclaration est placée avant l’élément html.', explanation: 'Le doctype HTML moderne s’écrit <!doctype html>. La casse n’a pas d’importance en HTML.' }
-    ], summary: ['Le doctype active le mode HTML moderne.', 'head contient les métadonnées et body le contenu.', 'Utilise lang, charset, viewport et un title pertinent.']
+    ], takeaways: [
+      'Le doctype active le mode HTML moderne.',
+      'head contient les métadonnées, body le contenu visible.',
+      'Utilise lang, charset, viewport et un title pertinent.'
+    ],
+    commonMistakesList: [
+      'Oublier <!doctype html> peut activer un mode de rendu historique.',
+      'Oublier lang ou un title descriptif nuit à l’accessibilité et aux onglets.',
+      'Placer du contenu visible dans head au lieu de body.'
+    ],
+    shortExamples: [
+      { title: 'Structure minimale', code: '<!doctype html>\n<html lang="fr">\n  <head><meta charset="utf-8"><title>Ma page</title></head>\n  <body><h1>Bonjour</h1></body>\n</html>', note: 'Le squelette de base d’une page HTML.' },
+      { title: 'Viewport mobile', code: '<meta name="viewport" content="width=device-width, initial-scale=1">', note: 'Adapte l’affichage aux écrans mobiles.' }
+    ],
+    syntax: '<!doctype html>\n<html lang="fr">...</html>',
+    summary: ['Le doctype active le mode HTML moderne.', 'head contient les métadonnées et body le contenu.', 'Utilise lang, charset, viewport et un title pertinent.']
   },
   {
     id: 'elements-attributs', slug: 'elements-attributs', courseId: 'html', level: 'Débutant', duration: '12 min',
@@ -33,7 +48,22 @@ export const htmlLessons = [
       { id: 'html-attribute-qcm', type: 'multiple-choice', level: 'Facile', prompt: 'Quel attribut d’un lien contient son adresse de destination ?', options: [{ id: 'src', label: 'src' }, { id: 'href', label: 'href' }, { id: 'alt', label: 'alt' }], correctOptionId: 'href', explanation: 'href donne la destination d’un lien.' },
       { id: 'html-alt', type: 'short-answer', level: 'Facile', prompt: 'Quel attribut fournit une alternative textuelle à une image ?', acceptedAnswers: ['alt'], hint: 'Il se place sur l’élément img.', explanation: 'alt décrit l’image quand elle est informative. Une image décorative peut avoir un alt vide.' },
       { id: 'html-anchor', type: 'code', level: 'Défi', prompt: 'Écris un lien vers https://example.com avec le texte « Visiter le site ».', requiredSnippets: ['<a', 'href=', 'https://example.com', 'Visiter le site', '</a>'], hint: 'La destination est un attribut de la balise ouvrante.', explanation: 'Un élément a possède un attribut href et du texte descriptif entre ses balises.' }
-    ], summary: ['Les balises délimitent les éléments.', 'Les attributs enrichissent la balise ouvrante.', 'Un alt utile et un texte de lien descriptif améliorent l’accessibilité.']
+    ], takeaways: [
+      'Un élément HTML est composé de balises, d’attributs et parfois de contenu.',
+      'Les attributs se placent dans la balise ouvrante et apportent des informations utiles.',
+      'Les éléments vides comme img n’ont pas de balise fermante.'
+    ],
+    commonMistakesList: [
+      'Oublier les guillemets autour des valeurs d’attribut.',
+      'Oublier alt sur une image informative.',
+      'Confondre id (unique) et class (réutilisable).'
+    ],
+    shortExamples: [
+      { title: 'Lien', code: '<a href="https://example.com">Visiter le site</a>', note: 'href définit la destination du lien.' },
+      { title: 'Image', code: '<img src="photo.jpg" alt="Portrait de Mariam">', note: 'alt décrit l’image quand elle est utile.' }
+    ],
+    syntax: '<p class="intro">Texte</p>',
+    summary: ['Les balises délimitent les éléments.', 'Les attributs enrichissent la balise ouvrante.', 'Un alt utile et un texte de lien descriptif améliorent l’accessibilité.']
   },
   {
     id: 'titres-semantique', slug: 'titres-semantique', courseId: 'html', level: 'Débutant', duration: '14 min',
@@ -50,7 +80,22 @@ export const htmlLessons = [
       { id: 'html-heading-qcm', type: 'multiple-choice', level: 'Facile', prompt: 'Quel élément représente le contenu principal unique d’une page ?', options: [{ id: 'main', label: '<main>' }, { id: 'aside', label: '<aside>' }, { id: 'span', label: '<span>' }], correctOptionId: 'main', explanation: '<main> identifie le contenu central du document.' },
       { id: 'html-nav', type: 'short-answer', level: 'Facile', prompt: 'Quel élément sémantique sert à regrouper les principaux liens de navigation ?', acceptedAnswers: ['nav'], hint: 'Son nom ressemble au mot « navigation ».', explanation: '<nav> marque une zone importante de navigation.' },
       { id: 'html-heading-code', type: 'code', level: 'Défi', prompt: 'Écris un titre de niveau 1 « Mon portfolio ».', requiredSnippets: ['<h1', 'Mon portfolio', '</h1>'], hint: 'Le titre le plus important se situe entre h1 et /h1.', explanation: '<h1>Mon portfolio</h1> crée un titre principal.' }
-    ], summary: ['Une hiérarchie cohérente rend le contenu facile à parcourir.', 'Choisis les éléments pour leur sens.', 'L’apparence visuelle se règle ensuite avec CSS.']
+    ], takeaways: [
+      'Utilise les titres selon la hiérarchie du contenu, pas la taille visuelle.',
+      'Les éléments sémantiques comme main, nav, article et footer donnent du sens à la page.',
+      'Une bonne structure aide l’accessibilité, le SEO et la maintenance.'
+    ],
+    commonMistakesList: [
+      'Choisir h1-h6 pour leur taille au lieu de leur niveau logique.',
+      'Utiliser des div partout alors qu’un élément sémantique existe.',
+      'Avoir plusieurs sujets principaux sans hiérarchie claire.'
+    ],
+    shortExamples: [
+      { title: 'Hiérarchie de titres', code: '<h1>Portfolio</h1>\n<h2>Projets</h2>\n<h3>Projet 1</h3>', note: 'Descends les niveaux dans l’ordre logique.' },
+      { title: 'Repères sémantiques', code: '<header>...</header>\n<main>...</main>\n<footer>...</footer>', note: 'Structure les grandes zones de la page.' }
+    ],
+    syntax: '<main><article><h2>Titre</h2></article></main>',
+    summary: ['Une hiérarchie cohérente rend le contenu facile à parcourir.', 'Choisis les éléments pour leur sens.', 'L’apparence visuelle se règle ensuite avec CSS.']
   }
 ];
 

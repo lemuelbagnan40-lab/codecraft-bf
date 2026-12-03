@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import SeoHead from '../components/SeoHead.jsx';
+import CodePlayground from '../components/CodePlayground.jsx';
 import { learningPaths } from '../../lib/data/catalog.js';
 import { projects } from '../../lib/data/projects.js';
 import { sitePath } from '../../lib/site-path.js';
@@ -16,19 +17,25 @@ function lessonHref(lesson) {
   return `/cours/${lesson.courseId}/lecons/${lesson.slug}`;
 }
 
+const heroExample = {
+  id: 'home-hero',
+  files: {
+    html: '<!DOCTYPE html>\n<html>\n<body>\n\n  <h1>Ma première page</h1>\n  <p>Bienvenue sur CodeCraft.</p>\n  <button>Cliquer ici</button>\n\n</body>\n</html>',
+    css: 'body {\n  font-family: sans-serif;\n  padding: 24px;\n  background: #f1f1f1;\n}\nh1 { color: #04AA6D; }\nbutton {\n  background: #04AA6D;\n  color: white;\n  border: 0;\n  padding: 10px 16px;\n  border-radius: 5px;\n}',
+    javascript: 'document.querySelector("button").addEventListener("click", () => {\n  alert("Bravo ! Tu viens d’exécuter ton premier code.");\n});'
+  }
+};
+
 export default function HomePage() {
   const [lastLesson, setLastLesson] = useState(null);
 
   useEffect(() => {
     function refresh() {
       const progress = readProgress();
-      for (const course of learningPaths) {
-        const lesson = getCourseLastLesson(course.id, progress);
-        if (lesson) {
-          setLastLesson(lesson);
-          break;
-        }
-      }
+      const candidates = learningPaths
+        .map((course) => getCourseLastLesson(course.id, progress))
+        .filter(Boolean);
+      setLastLesson(candidates[0] ?? null);
     }
     refresh();
     window.addEventListener(PROGRESS_EVENT, refresh);
@@ -42,91 +49,173 @@ export default function HomePage() {
   return (
     <>
       <SeoHead
-        title="Apprendre HTML, CSS et JavaScript par la pratique — CodeCraft"
-        description="Découvre des parcours HTML, CSS et JavaScript avec des leçons, exemples interactifs, exercices et projets pratiques."
+        title="CodeCraft : apprendre HTML, CSS et JavaScript"
+        description="Apprends HTML, CSS et JavaScript avec des tutoriels clairs, des exemples 'Essaie toi-même', des exercices et des projets pratiques."
         path="/"
       />
-      <section className="welcome">
-        <div className="welcome-copy">
-          <span className="eyebrow">APPRENDRE EN FAISANT</span>
-          <h1>Le Web s’apprend <em>une étape à la fois.</em></h1>
-          <p>Tu n’as pas besoin de tout savoir pour commencer. Choisis un sujet, essaie un exemple et construis peu à peu tes repères avec des exercices progressifs.</p>
-          <div className="welcome-actions">
+
+      <section className="hero">
+        <div className="hero-copy">
+          <p className="hero-kicker">Apprendre le développement web</p>
+          <h1>Apprends à coder</h1>
+          <p className="hero-lead">avec les langages du Web.</p>
+          <p className="hero-text">
+            Des tutoriels simples, des exemples modifiables, des exercices et des projets pour apprendre HTML, CSS et JavaScript à ton rythme.
+          </p>
+          <div className="hero-actions">
             {lastLesson ? (
-              <>
-                <a className="primary-button" href={sitePath(lessonHref(lastLesson))}>Reprendre : {lastLesson.title} <span aria-hidden="true">→</span></a>
-                <a className="quiet-link" href={sitePath('/progression')}>Voir ma progression</a>
-              </>
+              <a className="primary-button" href={sitePath(lessonHref(lastLesson))}>Continuer : {lastLesson.title}</a>
             ) : (
-              <>
-                <a className="primary-button" href={sitePath('/cours')}>Explorer les cours <span aria-hidden="true">→</span></a>
-                <a className="quiet-link" href={sitePath('/apprendre')}>Reprendre les exercices interactifs</a>
-              </>
+              <a className="primary-button" href={sitePath('/cours/html')}>Commencer avec HTML</a>
             )}
+            <a className="hero-link" href={sitePath('/reference')}>Consulter les références</a>
           </div>
         </div>
-        <div className="welcome-illustration" aria-hidden="true">
-          <div className="illustration-paper"><span>&lt;h1&gt;</span><b>Bonjour, le Web.</b><i>&lt;/h1&gt;</i><hr /><span>.page {'{'}</span><b>  display: flex;</b><i>{'}'}</i></div>
-          <div className="illustration-mark mark-a" /><div className="illustration-mark mark-b" />
+        <div className="hero-example">
+          <div className="example-card">
+            <div className="example-card-head">
+              <span>Exemple HTML</span>
+              <span className="example-badge">Essaie toi-même</span>
+            </div>
+            <CodePlayground example={heroExample} title="Exemple HTML" />
+          </div>
         </div>
       </section>
 
-      <section className="stats-section">
-        <div className="stat-card">
-          <span className="stat-number">3</span>
-          <span className="stat-label">Parcours complets</span>
+      <section className="language-band html-band">
+        <div className="band-copy">
+          <h2>HTML</h2>
+          <p>Le langage pour structurer les pages web</p>
+          <div className="band-actions">
+            <a className="primary-button" href={sitePath('/cours/html')}>Apprendre HTML</a>
+            <a className="secondary-link" href={sitePath('/reference')}>Référence HTML</a>
+          </div>
         </div>
-        <div className="stat-card">
-          <span className="stat-number">35+</span>
-          <span className="stat-label">Exercices interactifs</span>
-        </div>
-        <div className="stat-card">
-          <span className="stat-number">78</span>
-          <span className="stat-label">Fiches de référence</span>
-        </div>
-        <div className="stat-card">
-          <span className="stat-number">100%</span>
-          <span className="stat-label">Gratuit &amp; en français</span>
+        <div className="band-code">
+          <div className="code-window">
+            <div className="code-window-title">Exemple HTML</div>
+            <pre><code>{`<!DOCTYPE html>
+<html>
+<head>
+  <title>Ma page</title>
+</head>
+<body>
+
+  <h1>Mon titre</h1>
+  <p>Mon premier paragraphe.</p>
+
+</body>
+</html>`}</code></pre>
+            <a className="primary-button small" href={sitePath('/cours/html')}>Essayer maintenant</a>
+          </div>
         </div>
       </section>
 
-      <section className="section-block">
-        <div className="section-heading">
-          <div><span className="eyebrow">TON PARCOURS</span><h2>Choisis ton point de départ</h2></div>
-          <a href={sitePath('/cours')}>Voir tous les cours <span aria-hidden="true">→</span></a>
+      <section className="language-band css-band">
+        <div className="band-copy">
+          <h2>CSS</h2>
+          <p>Le langage pour styliser les pages web</p>
+          <div className="band-actions">
+            <a className="primary-button" href={sitePath('/cours/css')}>Apprendre CSS</a>
+            <a className="secondary-link dark" href={sitePath('/reference')}>Référence CSS</a>
+          </div>
         </div>
-        <div className="path-grid">
+        <div className="band-code">
+          <div className="code-window">
+            <div className="code-window-title">Exemple CSS</div>
+            <pre><code>{`body {
+  background-color: #f1f1f1;
+  font-family: sans-serif;
+}
+
+h1 {
+  color: #04AA6D;
+  text-align: center;
+}`}</code></pre>
+            <a className="primary-button small" href={sitePath('/cours/css')}>Essayer maintenant</a>
+          </div>
+        </div>
+      </section>
+
+      <section className="language-band js-band">
+        <div className="band-copy">
+          <h2>JavaScript</h2>
+          <p>Le langage pour rendre les pages interactives</p>
+          <div className="band-actions">
+            <a className="primary-button" href={sitePath('/cours/javascript')}>Apprendre JavaScript</a>
+            <a className="secondary-link" href={sitePath('/reference')}>Référence JavaScript</a>
+          </div>
+        </div>
+        <div className="band-code">
+          <div className="code-window dark-code">
+            <div className="code-window-title">Exemple JavaScript</div>
+            <pre><code>{`const button = document.querySelector('button');
+
+button.addEventListener('click', () => {
+  document.getElementById('demo')
+    .textContent = 'Bonjour !';
+});`}</code></pre>
+            <a className="primary-button small" href={sitePath('/cours/javascript')}>Essayer maintenant</a>
+          </div>
+        </div>
+      </section>
+
+      <section className="features">
+        <div className="section-title">
+          <h2>Pourquoi apprendre avec CodeCraft ?</h2>
+          <p>Une approche simple, pratique et progressive.</p>
+        </div>
+        <div className="feature-grid">
+          <article className="feature-card">
+            <h3>Tutoriels clairs</h3>
+            <p>Chaque notion est expliquée avec des mots simples, un exemple concret et les points importants à retenir.</p>
+          </article>
+          <article className="feature-card">
+            <h3>Essaie toi-même</h3>
+            <p>Modifie le code directement dans la page et vois le résultat immédiatement dans un aperçu isolé.</p>
+          </article>
+          <article className="feature-card">
+            <h3>Exercices guidés</h3>
+            <p>Vérifie ta compréhension avec des QCM, des réponses courtes et des exercices de code progressifs.</p>
+          </article>
+          <article className="feature-card">
+            <h3>Progression locale</h3>
+            <p>Ton avancement est enregistré sur cet appareil pour que tu puisses reprendre facilement où tu t’es arrêté.</p>
+          </article>
+        </div>
+      </section>
+
+      <section className="courses-overview">
+        <div className="section-title">
+          <h2>Commence ton parcours</h2>
+          <p>Choisis un langage et avance étape par étape.</p>
+        </div>
+        <div className="course-cards">
           {learningPaths.map((path) => (
-            <article className="path-card" key={path.id} style={{ '--path-color': path.color }}>
-              <div className="path-card-top"><span className="path-symbol">{path.symbol}</span><span className="path-duration">{path.lessonCount} leçons</span></div>
-              <p className="path-subtitle">{path.subtitle}</p><h3>{path.title}</h3>
-              <p className="path-description">{path.description}</p>
-              <a href={sitePath(`/cours/${path.id}`)}>Découvrir le parcours <span aria-hidden="true">→</span></a>
+            <article className="course-pick" key={path.id} style={{ '--course-color': path.color }}>
+              <div className="course-pick-icon">{path.symbol}</div>
+              <h3>{path.title}</h3>
+              <p>{path.description}</p>
+              <div className="course-pick-meta">
+                <span>{path.lessonCount} leçons</span>
+                <span>{path.subtitle}</span>
+              </div>
+              <a className="primary-button small" href={sitePath(`/cours/${path.id}`)}>Apprendre {path.title}</a>
             </article>
           ))}
         </div>
       </section>
 
       {firstProject && (
-        <section className="project-invitation">
+        <section className="project-callout">
           <div>
-            <span className="eyebrow">APPRENDRE EN PRATIQUANT</span>
-            <h2>La prochaine étape peut être un projet.</h2>
-            <p>{firstProject.description} Tu peux avancer en construisant, puis revenir aux leçons quand tu en as besoin.</p>
-            <div className="project-invitation-meta"><span>{firstProject.level}</span><span>{firstProject.technologies.join(' · ')}</span><span>{firstProject.duration}</span></div>
+            <p className="eyebrow">Pratique</p>
+            <h2>Construis un vrai projet</h2>
+            <p>Applique ce que tu as appris avec des projets guidés. Commence par « {firstProject.title} ».</p>
           </div>
-          <div className="project-invitation-actions">
-            <a className="primary-button" href={sitePath(`/projets/${firstProject.id}`)}>Essayer le projet <span aria-hidden="true">→</span></a>
-            <a href={sitePath('/projets')}>Voir tous les projets</a>
-          </div>
+          <a className="primary-button" href={sitePath(`/projets/${firstProject.id}`)}>Voir le projet</a>
         </section>
       )}
-
-      <section className="human-note">
-        <span className="note-dot" aria-hidden="true" />
-        <div><h2>Une petite étape suffit pour aujourd’hui.</h2><p>Tu peux revenir autant de fois que tu veux. Ta progression est enregistrée sur cet appareil quand tu suis les leçons interactives.</p></div>
-        <a href={sitePath('/progression')}>Voir ma progression</a>
-      </section>
     </>
   );
 }

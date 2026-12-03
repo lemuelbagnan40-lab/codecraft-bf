@@ -19,7 +19,11 @@ for (const lesson of htmlLessons) {
   const module = htmlModuleNames.find((item) => item.lessonIds.includes(lesson.id)) ?? htmlModuleNames[0];
   lesson.moduleId = module.id;
   lesson.moduleTitle = module.title;
-  lesson.keywords = [lesson.title, lesson.level, ...lesson.objectives];
+  lesson.commonMistakes = lesson.commonMistakesList ?? (Array.isArray(lesson.commonMistakes) ? lesson.commonMistakes : [lesson.commonMistakes].filter(Boolean));
+  lesson.takeaways = lesson.takeaways ?? lesson.summary ?? [];
+  lesson.shortExamples = lesson.shortExamples ?? [];
+  lesson.summary = lesson.takeaways;
+  lesson.keywords = [...new Set([lesson.title, lesson.level, ...(lesson.objectives ?? []), ...(lesson.keywords ?? []), 'syntaxe', 'erreurs fréquentes', 'à retenir'])];
   lesson.related = lesson.related ?? [];
 }
 

@@ -1,55 +1,102 @@
-﻿.page-heading{margin-bottom:28px}.page-heading h1{margin:8px 0 6px;font:800 clamp(28px,4vw,42px)/1.1 Manrope,system-ui,sans-serif;letter-spacing:-1.6px}.page-heading p{margin:0;color:var(--muted);max-width:60ch;line-height:1.7}
-.progress-hero{border:1px solid var(--line);border-radius:16px;background:linear-gradient(135deg,rgba(36,107,69,.08),rgba(255,255,255,0));padding:28px;box-shadow:var(--shadow-soft)}
-.progress-hero-main{display:flex;align-items:flex-start;justify-content:space-between;gap:20px;margin-bottom:16px}
-.progress-hero h2{margin:8px 0 0;font:800 24px/1.2 Manrope,system-ui,sans-serif}
-.progress-hero-percent{font:800 clamp(42px,6vw,64px)/1 Manrope,system-ui,sans-serif;color:var(--accent)}
-.progress-track.large{height:10px;border-radius:999px}
-.progress-track.large span{height:100%;border-radius:999px;background:linear-gradient(90deg,var(--accent),#4fb076)}
-.progress-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:20px}
-.progress-stat{display:flex;flex-direction:column;gap:4px;padding:14px 16px;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
-.stat-value{font:800 22px/1 Manrope,system-ui,sans-serif}
-.stat-label{font-size:11px;color:var(--muted)}
-.section-header{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:18px}
-.section-header h2{margin:0;font:750 22px/1.2 Manrope,system-ui,sans-serif}
-.section-header p{margin:4px 0 0;color:var(--muted)}
-.course-progress-list{display:grid;gap:16px}
-.course-card.enhanced{border:1px solid var(--line);border-radius:16px;background:var(--surface);padding:22px;box-shadow:var(--shadow-soft)}
-.course-top{display:flex;align-items:center;gap:14px}
-.course-symbol{width:44px;height:44px;display:grid;place-items:center;border-radius:12px;background:var(--accent-soft);color:var(--accent);font:800 14px Manrope,system-ui,sans-serif}
-.course-heading{flex:1}
-.course-heading h3{margin:0;font:750 18px/1.3 Manrope,system-ui,sans-serif}
-.course-heading p{margin:4px 0 0;color:var(--muted);font-size:12px}
-.course-percent-badge{padding:6px 10px;border-radius:999px;background:var(--accent-soft);color:var(--accent);font-weight:700;font-size:12px}
-.progress-track{height:8px;border-radius:999px;background:var(--surface-soft);border:1px solid var(--line);overflow:hidden;margin:16px 0}
-.progress-track span{display:block;height:100%;background:var(--accent)}
-.progress-track.mini{height:6px;margin:10px 0 0}
-.course-actions{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}
-.course-count{color:var(--muted);font-size:12px}
-.resume-button{display:inline-flex;align-items:center;gap:8px;padding:10px 14px;border-radius:999px;background:var(--accent);color:#fff;text-decoration:none;font-weight:700;font-size:12px;box-shadow:0 10px 20px rgba(36,107,69,.18)}
-.resume-button:hover{background:var(--accent-hover)}
-.chapter-details{margin-top:16px}
-.chapter-details summary{cursor:pointer;color:var(--accent);font-weight:700}
-.chapter-list{display:grid;gap:12px;margin-top:12px}
-.chapter-list article{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center;padding:14px 16px;border:1px solid var(--line);border-radius:12px;background:var(--surface-soft)}
-.chapter-list strong{display:block}
-.chapter-list span{font-size:11px;color:var(--muted)}
-.chapter-percent{font-weight:700}
-.projects-progress{margin-top:28px;border:1px solid var(--line);border-radius:16px;background:var(--surface);padding:24px;box-shadow:var(--shadow-soft)}
-.projects-progress-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;margin-bottom:14px}
-.projects-progress-heading h2{margin:0;font:750 20px/1.2 Manrope,system-ui,sans-serif}
-.projects-progress-heading p{margin:4px 0 0;color:var(--muted)}
-.projects-progress-heading a{color:var(--accent);font-weight:700;text-decoration:none}
-.project-progress-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin-top:16px}
-.project-progress-item{display:flex;flex-direction:column;gap:6px;padding:16px;border:1px solid var(--line);border-radius:12px;text-decoration:none;background:var(--surface-soft)}
-.project-progress-item:hover{border-color:var(--accent)}
-.project-progress-item .status-done{color:var(--success);font-weight:700;font-size:11px}
-.project-progress-item .status-inprogress{color:var(--warning);font-weight:700;font-size:11px}
-.project-progress-item strong{font-size:14px}
-.project-progress-item small{color:var(--muted)}
-.no-projects-started{color:var(--muted)}
-.local-note{margin-top:18px;color:var(--muted);font-size:12px}
-.loading-state{color:var(--muted)}
-@media(max-width:720px){.progress-hero-main{flex-direction:column}.progress-stats{grid-template-columns:1fr}.course-top{align-items:flex-start;flex-direction:column}.course-actions{flex-direction:column;align-items:flex-start}}
-.platform-shell[data-theme="dark"] .progress-hero{background:linear-gradient(135deg,rgba(143,199,154,.12),transparent)}
-.platform-shell[data-theme="dark"] .progress-stat,.platform-shell[data-theme="dark"] .course-card.enhanced,.platform-shell[data-theme="dark"] .projects-progress{background:var(--surface);border-color:var(--line)}
-.platform-shell[data-theme="dark"] .chapter-list article,.platform-shell[data-theme="dark"] .project-progress-item{background:var(--surface-soft);border-color:var(--line)}
+﻿.page-heading { margin-bottom: 28px; }
+.page-heading h1 { margin: 8px 0 6px; font-size: clamp(34px, 5vw, 52px); font-weight: 800; letter-spacing: -.5px; line-height: 1.1; }
+.page-heading p { margin: 0; color: var(--muted); max-width: 680px; line-height: 1.6; font-size: 17px; }
+
+.progress-hero {
+  padding: 28px;
+  background: var(--bg-soft);
+  border: 1px solid var(--line);
+  border-left: 6px solid var(--brand);
+  border-radius: var(--radius-lg);
+}
+.progress-hero-main { display: flex; justify-content: space-between; gap: 20px; align-items: flex-start; margin-bottom: 16px; }
+.progress-hero h2 { margin: 8px 0 0; font-size: 24px; font-weight: 700; }
+.progress-hero-percent { font-size: clamp(42px, 6vw, 64px); font-weight: 800; line-height: 1; color: var(--brand-dark); }
+.platform-shell[data-theme="dark"] .progress-hero-percent { color: #7adfa8; }
+
+.progress-track { height: 10px; background: var(--bg-muted); border-radius: 999px; overflow: hidden; margin: 16px 0; }
+.progress-track span { display: block; height: 100%; background: var(--brand); border-radius: 999px; }
+.progress-track.large { height: 12px; }
+.progress-track.mini { height: 6px; margin: 10px 0 0; }
+
+.progress-stats { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 12px; margin-top: 20px; }
+.progress-stat { padding: 16px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); }
+.stat-value { display: block; font-size: 28px; font-weight: 800; line-height: 1; }
+.stat-label { display: block; margin-top: 4px; font-size: 13px; color: var(--muted); font-weight: 600; }
+
+.section-header { margin: 36px 0 16px; }
+.section-header h2 { margin: 0; font-size: 30px; font-weight: 800; }
+.section-header p { margin: 4px 0 0; color: var(--muted); font-size: 15px; }
+
+.course-progress-list { display: grid; gap: 16px; }
+.course-card.enhanced {
+  padding: 24px; background: var(--surface);
+  border: 1px solid var(--line); border-radius: var(--radius-lg);
+  box-shadow: 0 1px 2px rgba(0,0,0,.04);
+}
+.course-top { display: flex; align-items: center; gap: 14px; }
+.course-symbol {
+  width: 48px; height: 48px; display: grid; place-items: center;
+  border-radius: 8px; background: var(--bg-soft); color: var(--brand);
+  font-size: 18px; font-weight: 800;
+}
+.course-heading { flex: 1; min-width: 0; }
+.course-heading h3 { margin: 0; font-size: 22px; font-weight: 700; }
+.course-heading p { margin: 4px 0 0; font-size: 14px; color: var(--muted); }
+.course-percent-badge {
+  padding: 6px 12px; border-radius: 20px;
+  background: var(--brand-soft); color: #0b5f3d;
+  font-size: 14px; font-weight: 700;
+}
+.platform-shell[data-theme="dark"] .course-percent-badge { color: #7adfa8; }
+
+.course-actions { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+.course-count { font-size: 14px; color: var(--muted); font-weight: 600; }
+.resume-button { font-size: 14px; min-height: 38px; padding: 8px 16px; border-radius: 25px; }
+
+.chapter-details { margin-top: 16px; border-top: 1px solid var(--line-soft); padding-top: 12px; }
+.chapter-details summary { cursor: pointer; font-weight: 700; color: var(--brand-dark); font-size: 14px; }
+.platform-shell[data-theme="dark"] .chapter-details summary { color: #7adfa8; }
+.chapter-list { display: grid; gap: 10px; margin-top: 12px; }
+.chapter-list article {
+  display: grid; grid-template-columns: 1fr auto; gap: 4px 12px; align-items: center;
+  padding: 14px; background: var(--bg-soft); border-radius: 4px;
+}
+.chapter-list strong { font-size: 15px; }
+.chapter-list article > div span { font-size: 13px; color: var(--muted); }
+.chapter-percent { font-weight: 700; font-size: 14px; color: var(--ink-soft); }
+.chapter-list .progress-track { grid-column: 1 / -1; margin: 4px 0 0; }
+
+.projects-progress { margin-top: 32px; padding: 24px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-lg); }
+.projects-progress-heading { display: flex; justify-content: space-between; gap: 16px; align-items: flex-start; margin-bottom: 12px; }
+.projects-progress-heading h2 { margin: 0; font-size: 24px; font-weight: 700; }
+.projects-progress-heading p { margin: 4px 0 0; color: var(--muted); font-size: 14px; }
+.projects-progress-heading a { color: var(--brand-dark); font-weight: 700; text-decoration: none; white-space: nowrap; }
+.platform-shell[data-theme="dark"] .projects-progress-heading a { color: #7adfa8; }
+
+.project-progress-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; margin-top: 16px; }
+.project-progress-item {
+  display: flex; flex-direction: column; gap: 4px; padding: 16px;
+  background: var(--bg-soft); border: 1px solid var(--line); border-radius: 4px;
+  text-decoration: none; color: var(--ink);
+}
+.project-progress-item:hover { border-color: var(--brand); text-decoration: none; }
+.project-progress-item .status-done { color: var(--brand-dark); font-size: 12px; font-weight: 700; }
+.project-progress-item .status-inprogress { color: #856404; font-size: 12px; font-weight: 700; }
+.platform-shell[data-theme="dark"] .project-progress-item .status-done { color: #7adfa8; }
+.platform-shell[data-theme="dark"] .project-progress-item .status-inprogress { color: #ffd966; }
+.project-progress-item strong { font-size: 15px; }
+.project-progress-item small { color: var(--muted); font-size: 13px; }
+
+.no-projects-started, .local-note, .loading-state { color: var(--muted); font-size: 14px; line-height: 1.6; }
+.local-note { margin-top: 24px; padding: 16px; background: var(--bg-soft); border-radius: 4px; }
+.no-projects-started a { color: var(--brand-dark); font-weight: 700; }
+.platform-shell[data-theme="dark"] .no-projects-started a { color: #7adfa8; }
+
+@media (max-width: 720px) {
+  .progress-hero-main { flex-direction: column; gap: 8px; }
+  .progress-stats { grid-template-columns: 1fr; }
+  .course-top { align-items: flex-start; flex-wrap: wrap; }
+  .course-actions { flex-direction: column; align-items: stretch; }
+  .resume-button { justify-content: center; }
+}

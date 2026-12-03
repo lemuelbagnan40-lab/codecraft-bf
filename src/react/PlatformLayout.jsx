@@ -21,6 +21,15 @@ function NavigationLink({ path, currentPath, children, className = '', onClick }
   );
 }
 
+const topics = [
+  { path: '/cours/html', label: 'HTML' },
+  { path: '/cours/css', label: 'CSS' },
+  { path: '/cours/javascript', label: 'JAVASCRIPT' },
+  { path: '/projets', label: 'PROJETS' },
+  { path: '/reference', label: 'RÉFÉRENCES' },
+  { path: '/progression', label: 'MA PROGRESSION' }
+];
+
 export default function PlatformLayout({ children }) {
   const [theme, setTheme] = useState(() => {
     try {
@@ -39,7 +48,7 @@ export default function PlatformLayout({ children }) {
 
   useEffect(() => {
     document.querySelector('meta[name="theme-color"]')
-      ?.setAttribute('content', theme === 'dark' ? '#17201a' : '#f5f6f2');
+      ?.setAttribute('content', theme === 'dark' ? '#1d2a35' : '#ffffff');
     let icon = document.querySelector('link[rel="icon"]');
     if (!icon) {
       icon = document.createElement('link');
@@ -69,17 +78,16 @@ export default function PlatformLayout({ children }) {
       <header className="topbar">
         <a className="brand" href={sitePath('/')} aria-label="CodeCraft, accueil">
           <img className="brand-mark" src={sitePath('/logo-webschool.svg')} alt="" />
-          <span className="brand-name">CodeCraft<small>APPRENDRE EN PRATIQUANT</small></span>
+          <span className="brand-name">CodeCraft<small>APPRENDRE LE WEB</small></span>
         </a>
 
-        <GlobalSearch />
-
         <nav className="top-nav" aria-label="Navigation principale">
-          <NavigationLink path="/cours" currentPath={currentPath}>Cours</NavigationLink>
-          <NavigationLink path="/projets" currentPath={currentPath}>Projets</NavigationLink>
+          <NavigationLink path="/cours" currentPath={currentPath}>Tutoriels</NavigationLink>
           <NavigationLink path="/reference" currentPath={currentPath}>Références</NavigationLink>
-          <NavigationLink path="/progression" currentPath={currentPath}>Ma progression</NavigationLink>
+          <NavigationLink path="/projets" currentPath={currentPath}>Exercices</NavigationLink>
         </nav>
+
+        <GlobalSearch />
 
         <div className="top-controls">
           <button
@@ -104,39 +112,40 @@ export default function PlatformLayout({ children }) {
         </div>
       </header>
 
+      <nav className="topic-bar" aria-label="Sujets">
+        {topics.map((topic) => (
+          <NavigationLink key={topic.path} path={topic.path} currentPath={currentPath}>{topic.label}</NavigationLink>
+        ))}
+      </nav>
+
       {menuOpen && (
         <>
-          <div
-            className={`mobile-backdrop${menuOpen ? ' shown' : ''}`}
-            onClick={() => setMenuOpen(false)}
-            aria-hidden="true"
-          />
+          <div className="mobile-backdrop" onClick={() => setMenuOpen(false)} aria-hidden="true" />
           <nav id="mobile-navigation" className="mobile-navigation" aria-label="Navigation mobile">
-          <NavigationLink path="/cours" currentPath={currentPath} onClick={() => setMenuOpen(false)}>
-            Cours HTML, CSS et JavaScript
-          </NavigationLink>
-          <NavigationLink path="/projets" currentPath={currentPath} onClick={() => setMenuOpen(false)}>Projets</NavigationLink>
-          <NavigationLink path="/reference" currentPath={currentPath} onClick={() => setMenuOpen(false)}>Références</NavigationLink>
-          <NavigationLink path="/progression" currentPath={currentPath} onClick={() => setMenuOpen(false)}>Ma progression</NavigationLink>
-        </nav>
+            <NavigationLink path="/cours" currentPath={currentPath} onClick={() => setMenuOpen(false)}>Tutoriels</NavigationLink>
+            <NavigationLink path="/reference" currentPath={currentPath} onClick={() => setMenuOpen(false)}>Références</NavigationLink>
+            <NavigationLink path="/projets" currentPath={currentPath} onClick={() => setMenuOpen(false)}>Exercices / Projets</NavigationLink>
+            <NavigationLink path="/progression" currentPath={currentPath} onClick={() => setMenuOpen(false)}>Ma progression</NavigationLink>
+          </nav>
         </>
       )}
 
       <div className="workspace">
         <aside className="side-nav" aria-label="Espace d’apprentissage">
-          <p className="side-label">APPRENDRE</p>
+          <p className="side-label">Tutoriels</p>
           <NavigationLink path="/" currentPath={currentPath} className="side-link">Accueil</NavigationLink>
           <NavigationLink path="/cours" currentPath={currentPath} className="side-link">Tous les cours</NavigationLink>
+          <div className="side-divider" />
+          <p className="side-label">Apprendre</p>
+          <NavigationLink path="/cours/html" currentPath={currentPath} className="side-link"><span className="course-dot html-dot" />Apprendre HTML</NavigationLink>
+          <NavigationLink path="/cours/css" currentPath={currentPath} className="side-link"><span className="course-dot css-dot" />Apprendre CSS</NavigationLink>
+          <NavigationLink path="/cours/javascript" currentPath={currentPath} className="side-link"><span className="course-dot js-dot" />Apprendre JavaScript</NavigationLink>
+          <div className="side-divider" />
+          <p className="side-label">Pratiquer</p>
           <NavigationLink path="/projets" currentPath={currentPath} className="side-link">Projets pratiques</NavigationLink>
-          <div className="side-divider" />
-          <p className="side-label">FONDAMENTAUX</p>
-          <NavigationLink path="/cours/html" currentPath={currentPath} className="side-link"><span className="course-dot html-dot" />HTML</NavigationLink>
-          <NavigationLink path="/cours/css" currentPath={currentPath} className="side-link"><span className="course-dot css-dot" />CSS</NavigationLink>
-          <NavigationLink path="/cours/javascript" currentPath={currentPath} className="side-link"><span className="course-dot js-dot" />JavaScript</NavigationLink>
-          <div className="side-divider" />
-          <NavigationLink path="/reference" currentPath={currentPath} className="side-link">Documentation de référence</NavigationLink>
-          <NavigationLink path="/progression" currentPath={currentPath} className="side-link">Progression personnelle</NavigationLink>
-          <div className="side-note"><span className="note-mark" aria-hidden="true" /><p>Tu avances à ton rythme. Reviens à une leçon quand tu en as besoin.</p></div>
+          <NavigationLink path="/reference" currentPath={currentPath} className="side-link">Références</NavigationLink>
+          <NavigationLink path="/progression" currentPath={currentPath} className="side-link">Ma progression</NavigationLink>
+          <div className="side-note"><p><strong>Conseil :</strong> modifie les exemples, teste-les, puis passe à l’exercice suivant.</p></div>
         </aside>
 
         <main id="contenu" className="page-content">{children}</main>
@@ -144,9 +153,9 @@ export default function PlatformLayout({ children }) {
 
       <footer className="site-footer">
         <a className="footer-brand" href={sitePath('/')}>CodeCraft</a>
-        <span>Une notion à la fois, un exemple après l’autre.</span>
+        <span>Apprends le code, pratique, et construis.</span>
         <div className="footer-contact">
-          <span>Tél&nbsp;:</span>
+          <span>Tél :</span>
           <a href="tel:66913322">66913322</a>
           <span className="footer-sep">/</span>
           <a href="tel:73308997">73308997</a>

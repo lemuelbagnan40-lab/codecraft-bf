@@ -115,6 +115,30 @@ const referenceGroups = [
   ] }
 ];
 
+function makeSyntax(technology, title, example) {
+  if (technology === 'css') return example.includes('{') ? example.split('\n')[0] : example;
+  if (technology === 'javascript') return example.split('\n')[0];
+  return example;
+}
+
+function commonMistakeFor(technology, title) {
+  const lower = title.toLowerCase();
+  if (technology === 'css') {
+    if (lower.includes('margin')) return 'Confondre margin (extérieur) et padding (intérieur).';
+    if (lower.includes('flex')) return 'Oublier display: flex sur le conteneur parent.';
+    if (lower.includes('grid')) return 'Définir des pistes sans vérifier le comportement sur petit écran.';
+    if (lower.includes('position')) return 'Oublier un conteneur positionné pour un enfant absolute.';
+    return 'Vérifier la syntaxe, les unités et l’impact dans la cascade.';
+  }
+  if (technology === 'javascript') {
+    if (lower.includes('fetch')) return 'Oublier de vérifier response.ok ou de gérer les erreurs.';
+    if (lower.includes('map') || lower.includes('filter') || lower.includes('reduce')) return 'Oublier que ces méthodes attendent un callback et que reduce a souvent besoin d’une valeur initiale.';
+    if (lower.includes('json')) return 'Oublier que JSON.parse peut échouer sur une chaîne invalide.';
+    return 'Vérifier le type de valeur, la valeur de retour et les cas d’erreur.';
+  }
+  return 'Vérifier la compatibilité, les permissions et le contexte d’exécution.';
+}
+
 export const referenceEntries = referenceGroups.flatMap((group) => group.items.map(([title, description, example, href]) => ({
   id: `${group.technology}-${title.toLocaleLowerCase('fr').replace(/[^a-z0-9]+/g, '-')}`,
   title,
@@ -123,5 +147,8 @@ export const referenceEntries = referenceGroups.flatMap((group) => group.items.m
   href,
   technology: group.technology,
   category: group.category,
-  keywords: [group.category, group.technology, title]
+  syntax: makeSyntax(group.technology, title, example),
+  commonMistake: commonMistakeFor(group.technology, title),
+  takeaways: [description, 'Consulte la documentation MDN pour les détails complets et la compatibilité.'],
+  keywords: [group.category, group.technology, title, 'syntaxe', 'exemple', 'référence']
 })));

@@ -1,30 +1,80 @@
-.playground{margin:22px 0;overflow:hidden;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--text)}
-.playground.fullscreen{position:fixed;z-index:80;inset:12px;display:flex;flex-direction:column;overflow:auto;box-shadow:0 12px 48px #101a1280}
-.playground-header,.editor-toolbar,.preview-heading,.run-row{display:flex;align-items:center;justify-content:space-between;gap:12px}
-.playground-header{min-height:60px;padding:10px 15px;border-bottom:1px solid var(--line);background:var(--surface-soft)}
-.playground-header>div{display:flex;align-items:center;gap:10px}
-.live-dot{width:9px;height:9px;border-radius:50%;background:#48a56a;box-shadow:0 0 0 3px #48a56a22}
-.playground-header h2{margin:3px 0 0;color:var(--text);font-size:13px}
-.screen-button,.file-actions button{border:1px solid var(--line-strong);border-radius:6px;background:var(--surface);color:var(--text-soft);cursor:pointer}
-.screen-button{width:32px;height:32px;font-size:17px}
-.editor-panel{padding:12px;background:var(--surface)}
-.editor-toolbar{min-height:34px;margin-bottom:9px}
-.tabs,.file-actions{display:flex;align-items:center;gap:5px}
-.tabs button,.file-actions button{padding:6px 9px;font-size:10px}
-.tabs button{border:0;border-radius:6px;background:transparent;color:var(--muted);cursor:pointer}
-.tabs button.active{background:var(--accent-soft);color:var(--accent);font-weight:750}
-.file-actions button:hover,.screen-button:hover{border-color:var(--accent);color:var(--accent)}
-.playground textarea{display:block;width:100%;min-height:240px;resize:vertical;padding:14px;border:1px solid #293b30;border-radius:8px;outline:none;background:#17231b;color:#e3eee5;font:12px/1.65 ui-monospace,SFMono-Regular,Consolas,monospace;tab-size:2}
-.playground textarea:focus{border-color:#68a97c;box-shadow:0 0 0 2px #68a97c33}
-.run-row{justify-content:flex-start;min-height:42px}
-.run-button{padding:8px 13px;border:0;border-radius:6px;background:var(--accent);color:var(--surface);font-size:11px;font-weight:750;cursor:pointer}
-.run-button:hover{background:var(--accent-hover)}
-.run-button span{margin-left:5px;font-size:9px}
-.run-status{color:var(--muted);font-size:10px}
-.preview-heading{min-height:40px;padding:0 14px;border-top:1px solid var(--line);background:var(--surface-soft)}
-.preview-heading h3{margin:0;color:var(--text-soft);font-size:11px}
-.preview-heading span{color:var(--muted);font-size:9px}
-.playground iframe{display:block;width:100%;height:300px;border:0;background:#fff}
-.runtime-error{margin:0;padding:10px 14px;background:#fff1ef;color:#a33e32;font-size:11px;line-height:1.6}
-.sandbox-note{margin:0;padding:9px 14px;border-top:1px solid var(--line);color:var(--muted);font-size:10px;line-height:1.6}
-@media(max-width:520px){.playground-header{padding-inline:11px}.editor-panel{padding:9px}.editor-toolbar{align-items:flex-start;flex-direction:column}.tabs,.file-actions{flex-wrap:wrap}.playground textarea{min-height:200px}.playground iframe{height:250px}.playground.fullscreen{inset:0;border-radius:0}}
+.playground {
+  margin: 24px 0;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  overflow: hidden;
+  box-shadow: var(--shadow);
+}
+.playground.fullscreen {
+  position: fixed; inset: 12px; z-index: 200;
+  margin: 0; overflow: auto; background: var(--surface);
+}
+.playground-header, .editor-toolbar, .run-row, .preview-heading {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+}
+.playground-header {
+  padding: 12px 16px;
+  background: var(--bg-muted);
+  border-bottom: 1px solid var(--line);
+}
+.playground-header > div { display: flex; align-items: center; gap: 10px; }
+.live-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--brand); box-shadow: 0 0 0 3px rgba(4,170,109,.18); }
+.playground-header .eyebrow { margin: 0; font-size: 11px; }
+.playground-header h2 { margin: 2px 0 0; font-size: 18px; font-weight: 700; }
+.screen-button, .file-actions button {
+  min-height: 34px;
+  padding: 6px 10px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: var(--surface);
+  color: var(--ink-soft);
+  font-size: 13px;
+}
+.screen-button:hover, .file-actions button:hover { background: var(--bg-soft); color: var(--ink); }
+.screen-button { width: 36px; padding: 0; font-size: 18px; }
+
+.editor-panel { padding: 16px; }
+.editor-toolbar { margin-bottom: 10px; flex-wrap: wrap; }
+.tabs { display: flex; gap: 4px; flex-wrap: wrap; }
+.tabs button {
+  padding: 8px 14px;
+  border: 0; border-radius: 4px;
+  background: transparent; color: var(--muted);
+  font-size: 14px; font-weight: 600;
+}
+.tabs button:hover { background: var(--bg-soft); color: var(--ink); }
+.tabs button.active { background: var(--brand); color: #fff; }
+.file-actions { display: flex; gap: 6px; flex-wrap: wrap; }
+
+.playground textarea {
+  display: block; width: 100%; min-height: 240px; resize: vertical;
+  padding: 14px;
+  border: 1px solid #444;
+  border-radius: 4px;
+  background: #1e1e1e; color: #f1f1f1;
+  font: 14px/1.6 'Source Code Pro', Consolas, monospace;
+}
+.playground textarea:focus { outline: 2px solid var(--brand); outline-offset: 1px; }
+.run-row { justify-content: flex-start; margin-top: 12px; flex-wrap: wrap; }
+.run-status { font-size: 13px; color: var(--muted); }
+
+.preview-heading {
+  padding: 10px 16px;
+  background: var(--bg-muted);
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+.preview-heading h3 { margin: 0; font-size: 15px; font-weight: 700; }
+.preview-heading span { font-size: 12px; color: var(--muted); }
+.runtime-error { margin: 0; padding: 12px 16px; background: #ffdddd; color: #b00020; font-size: 14px; }
+.platform-shell[data-theme="dark"] .runtime-error { background: #4a2020; color: #ffb3b3; }
+.playground iframe { display: block; width: 100%; height: 320px; border: 0; background: #fff; }
+.sandbox-note { margin: 0; padding: 10px 16px; font-size: 12px; color: var(--muted); background: var(--bg-soft); border-top: 1px solid var(--line); }
+
+@media (max-width: 640px) {
+  .editor-panel { padding: 12px; }
+  .playground textarea { min-height: 180px; font-size: 13px; }
+  .playground iframe { height: 240px; }
+  .playground.fullscreen { inset: 0; border-radius: 0; }
+}

@@ -17,7 +17,7 @@ export default function ReferencePage() {
   const filteredEntries = useMemo(() => {
     const normalizedQuery = normalize(query.trim());
     return referenceEntries.filter((entry) => {
-      const text = normalize(`${entry.title} ${entry.description} ${entry.category} ${entry.example}`);
+      const text = normalize(`${entry.title} ${entry.description} ${entry.category} ${entry.example} ${entry.syntax ?? ''} ${entry.commonMistake ?? ''} ${(entry.takeaways ?? []).join(' ')}`);
       return (technology === 'all' || entry.technology === technology) && (!normalizedQuery || text.includes(normalizedQuery));
     });
   }, [query, technology]);
@@ -76,7 +76,14 @@ export default function ReferencePage() {
               <summary><span>{group.category}</span><small>{group.entries.length} notions · {group.technology.toUpperCase()}</small></summary>
               <div>{group.entries.map((entry) => (
                 <article id={entry.id} key={entry.id}>
-                  <div><h3>{entry.title}</h3><p>{entry.description}</p><pre><code>{entry.example}</code></pre></div>
+                  <div className="reference-entry-body">
+                    <h3>{entry.title}</h3>
+                    <p>{entry.description}</p>
+                    {entry.syntax && <p className="reference-syntax"><strong>Syntaxe :</strong> <code>{entry.syntax}</code></p>}
+                    <pre><code>{entry.example}</code></pre>
+                    {entry.commonMistake && <p className="reference-mistake"><strong>Erreur fréquente :</strong> {entry.commonMistake}</p>}
+                    {entry.takeaways?.length > 0 && <ul className="reference-takeaways">{entry.takeaways.map((item, i) => <li key={i}>{item}</li>)}</ul>}
+                  </div>
                   <a href={entry.href} target="_blank" rel="noreferrer">Référence MDN ↗</a>
                 </article>
               ))}</div>

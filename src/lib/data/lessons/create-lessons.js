@@ -11,6 +11,22 @@ export function createCourseLessons(courseId, modules) {
       explanation: exercise.explanation
     }));
 
+    const commonMistakes = lesson.commonMistakesList
+      ?? (Array.isArray(lesson.commonMistakes) ? lesson.commonMistakes : [lesson.commonMistakes].filter(Boolean));
+    const takeaways = lesson.takeaways
+      ?? lesson.summary
+      ?? [lesson.explanation, lesson.goodPractice, lesson.callout].filter(Boolean).slice(0, 4);
+    const shortExamples = lesson.shortExamples ?? [
+      lesson.syntax ? { title: 'Syntaxe', code: lesson.syntax, note: lesson.lineByLine ?? lesson.explanation } : null,
+      lesson.example?.files?.[courseId === 'javascript' ? 'javascript' : courseId === 'css' ? 'css' : 'html']
+        ? {
+            title: 'Exemple court',
+            code: lesson.example.files[courseId === 'javascript' ? 'javascript' : courseId === 'css' ? 'css' : 'html'],
+            note: lesson.example.expectedResult
+          }
+        : null
+    ].filter(Boolean);
+
     return {
       ...lesson,
       courseId,
@@ -21,16 +37,28 @@ export function createCourseLessons(courseId, modules) {
       lessonIndex,
       duration: lesson.duration ?? '12 min',
       prerequisites: lesson.prerequisites ?? 'Aucune connaissance préalable requise.',
-      objectives: lesson.objectives ?? [`Comprendre ${lesson.title.toLocaleLowerCase('fr')}`, 'Lire et modifier un exemple concret', 'Repérer les erreurs courantes'],
+      objectives: lesson.objectives ?? [
+        `Comprendre ${lesson.title.toLocaleLowerCase('fr')}`,
+        'Lire et modifier un exemple concret',
+        'Repérer les erreurs courantes'
+      ],
       sections: [
         { title: 'Comprendre la notion', body: lesson.introduction, code: lesson.syntax, explanation: lesson.explanation },
-        { title: 'Lire l’exemple pas à pas', body: lesson.lineByLine, code: lesson.example.files[courseId === 'javascript' ? 'javascript' : 'css'], explanation: lesson.goodPractice },
-        { title: 'Erreurs fréquentes et méthode', body: lesson.commonMistakes, callout: lesson.callout }
+        {
+          title: 'Lire l’exemple pas à pas',
+          body: lesson.lineByLine,
+          code: lesson.example.files[courseId === 'javascript' ? 'javascript' : lesson.example.files.css || lesson.example.files.html],
+          explanation: lesson.goodPractice
+        },
+        { title: 'Méthode et bonnes pratiques', body: lesson.goodPractice, callout: lesson.callout }
       ],
+      commonMistakes,
+      takeaways,
+      shortExamples,
       exercises,
-      summary: lesson.summary ?? [lesson.explanation, lesson.goodPractice],
+      summary: takeaways,
       related: lesson.related ?? [],
-      keywords: lesson.keywords ?? []
+      keywords: [...new Set([...(lesson.keywords ?? []), 'syntaxe', 'erreurs fréquentes', 'à retenir'])].filter(Boolean)
     };
   }));
 }

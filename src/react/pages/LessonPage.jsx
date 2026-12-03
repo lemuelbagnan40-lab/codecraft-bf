@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import SeoHead from '../components/SeoHead.jsx';
 import LessonExercise from '../components/LessonExercise.jsx';
+import CodePlayground from '../components/CodePlayground.jsx';
 import { courseCurricula, detailedLessons } from '../../lib/data/lessons/course-index.js';
 import { validateExercise } from '../../lib/services/exercise-validation.js';
 import { markLessonCompleted, markLessonStarted, PROGRESS_EVENT, readProgress } from '../../lib/services/progress.js';
@@ -106,10 +107,34 @@ export default function LessonPage({ params }) {
               {section.callout && <aside className="callout">{section.callout}</aside>}
             </section>
           ))}
+          {lesson.shortExamples?.length > 0 && (
+            <section className="lesson-section short-examples-section">
+              <span className="eyebrow">EXEMPLES COURTS</span>
+              <h2>Syntaxe et exemples rapides</h2>
+              <div className="short-examples-grid">
+                {lesson.shortExamples.map((item, index) => (
+                  <article className="short-example-card" key={`${item.title}-${index}`}>
+                    <h3>{item.title}</h3>
+                    <pre><code>{item.code}</code></pre>
+                    {item.note && <p>{item.note}</p>}
+                  </article>
+                ))}
+              </div>
+            </section>
+          )}
+          {lesson.commonMistakes?.length > 0 && (
+            <section className="lesson-section mistakes-section">
+              <span className="eyebrow">ERREURS FRÉQUENTES</span>
+              <h2>À éviter</h2>
+              <ul className="mistakes-list">
+                {lesson.commonMistakes.map((item, index) => <li key={index}>{item}</li>)}
+              </ul>
+            </section>
+          )}
           <section className="example-section">
-            <span className="eyebrow">À TOI DE JOUER</span><h2>Modifie et exécute l’exemple</h2>
+            <span className="eyebrow">À TOI DE JOUER</span><h2>Modifie et exécute l'exemple</h2>
             <p>{lesson.example.expectedResult}</p>
-            <pre><code>{lesson.example.files?.javascript || lesson.example.files?.html || JSON.stringify(lesson.example.files, null, 2)}</code></pre>
+            <CodePlayground example={lesson.example} title={lesson.title} />
           </section>
           <section className="exercises-section">
             <span className="eyebrow">VÉRIFIER SES ACQUIS</span><h2>Exercices</h2><p>Essaie de répondre avant de consulter l’explication.</p>

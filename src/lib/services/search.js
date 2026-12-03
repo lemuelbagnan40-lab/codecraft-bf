@@ -52,7 +52,7 @@ function makeIndex() {
       id: `lesson:${lesson.id}`, title: lesson.title, description, technology: tech,
       category, type: 'lesson', keywords, href: lessonPath(lesson),
       excerpt: lesson.explanation ?? lesson.concept ?? description,
-      corpus: [lesson.title, description, lesson.explanation, lesson.concept, lesson.task, lesson.moduleTitle, ...keywords].filter(Boolean).join(' ')
+      corpus: [lesson.title, description, lesson.explanation, lesson.concept, lesson.task, lesson.moduleTitle, ...(lesson.takeaways??[]), ...(lesson.commonMistakes??[]), ...(lesson.shortExamples??[]).map(e=>`${e.title} ${e.code} ${e.note??''}`), ...keywords].filter(Boolean).join(' ')
     });
 
     for (const exercise of lesson.exercises ?? []) {
@@ -79,7 +79,7 @@ function makeIndex() {
       id: `reference-entry:${reference.id}`, title: reference.title, description: reference.description,
       technology: reference.technology, category: 'reference', type: 'reference', keywords: reference.keywords,
       href: reference.href, excerpt: reference.example,
-      corpus: [reference.title, reference.description, reference.example, reference.category, ...reference.keywords].join(' ')
+      corpus: [reference.title, reference.description, reference.example, reference.syntax, reference.commonMistake, ...(reference.takeaways??[]), reference.category, ...reference.keywords].filter(Boolean).join(' ')
     });
   }
 
