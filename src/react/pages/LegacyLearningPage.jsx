@@ -297,7 +297,7 @@ export default function LegacyLearningPage() {
             {quizMessage && <p className={quizChoice === quiz.answer ? 'legacy-quiz-feedback success' : 'legacy-quiz-feedback'} role="status">{quizMessage}</p>}
           </section>
           {notice && <div className="legacy-toast" role="status">✓ {notice}</div>}
-          <footer className="legacy-footer"><span>Fait pour apprendre, une ligne à la fois.</span><span>CodeCraft · Cours gratuits · Tél&nbsp;: <a href="tel:66913322">66913322</a> / <a href="tel:73308997">73308997</a></span></footer>
+          <footer className="legacy-footer"><span>Fait pour apprendre, une ligne à la fois.</span><span>CodeCraft · Cours gratuits · Email&nbsp;: <a href="mailto:bagnandeljes@gmail.com">bagnandeljes@gmail.com</a></span></footer>
         </main>
       </div>
     </div>

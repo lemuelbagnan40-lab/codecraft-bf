@@ -158,12 +158,7 @@ export default function PlatformLayout({ children }) {
       <footer className="site-footer">
         <a className="footer-brand" href={sitePath('/')}>CodeCraft</a>
         <span>Apprends le code, pratique, et construis.</span>
-        <div className="footer-contact">
-          <span>Tél :</span>
-          <a href="tel:66913322">66913322</a>
-          <span className="footer-sep">/</span>
-          <a href="tel:73308997">73308997</a>
-        </div>
+        <div className="footer-contact"><span>Email :</span> <a href="mailto:bagnandeljes@gmail.com">bagnandeljes@gmail.com</a></div>
         <div className="footer-links">
           <a href={sitePath('/cours')}>Cours</a>
           <a href={sitePath('/reference')}>Références</a>
